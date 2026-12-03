@@ -1,0 +1,20 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+object user
+object menu
+object eventBrowser
+object forum
+object helpConnector
+object profilerManager
+object matchmaker
+
+user --> menu
+menu --> eventBrowser
+menu --> forum
+menu --> helpConnector
+menu --> profilerManager
+menu --> matchmaker
+
+
+@enduml

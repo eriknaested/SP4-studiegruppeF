@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+
+actor senior
+
+usecase StartProgram
+usecase MainMenu
+usecase Matchmaker
+usecase BrowseEvents
+usecase Tasks
+usecase Logout
+usecase Profile
+
+
+senior --> StartProgram
+StartProgram --> MainMenu
+
+MainMenu <--> Matchmaker
+MainMenu <--> BrowseEvents
+MainMenu <--> Tasks
+MainMenu <--> Profile
+MainMenu --> Logout
+
+Logout --> StartProgram
+
+
+@enduml

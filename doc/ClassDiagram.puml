@@ -1,0 +1,27 @@
+
+
+@startuml
+title Domænediagram - app til ældre
+hide members
+hide circle
+
+class Bruger
+class Pårørende
+class Event
+class Tilmelding
+class Forumtråd
+class Indlæg
+class Hjælpeanmodning
+class Hjælper
+
+Bruger "1" -- "0..*" Pårørende : har
+Bruger "1" -- "0..*" Tilmelding : foretager
+Event "1" -- "0..*" Tilmelding : har
+Bruger "1" -- "0..*" Forumtråd : opretter
+Forumtråd "1" -- "1..*" Indlæg : indeholder
+Bruger "1" -- "0..*" Indlæg : skriver
+Bruger "1" -- "0..*" Hjælpeanmodning : anmoder om
+Hjælper "0..1" -- "0..*" Hjælpeanmodning : håndterer
+@enduml
+
+
