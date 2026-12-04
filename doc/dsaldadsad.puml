@@ -1,0 +1,57 @@
+@startuml
+!pragma layout smetana
+
+'nyt: carddeck - card
+
+object Game
+object Player
+object Dice
+object CardDeck
+object Card
+object Board
+object Field
+object Property
+object Prison
+object Visit
+object Tax
+object Parking
+object Start
+object Chance
+object ShippingLine
+object Brewery
+object Building
+object Deed
+object Bank
+object Business
+object Plot
+
+Game *-- Board
+Game *-- "2..6" Player
+
+Game *-- Dice
+Board *-- "40" Field : has-a
+
+Plot *-- Building: has-a
+Property "1" *-- "1" Deed: has-a
+Player *-- "0..29" Deed
+Business <|-- "4" ShippingLine
+Business <|--  "2" Brewery : is - a
+
+Field <|--  "29" Property : is - a
+Field <|-- Start : is - a
+Field <|-- Chance
+Field <|-- Parking
+Field <|-- Tax
+Field <|-- Prison
+Field <|-- Visit
+
+
+CardDeck --* Chance
+Property <|-- Business
+Property <|-- "23" Plot: is - a
+
+Player *-- "0..10" Card
+CardDeck "1" *-- "100"  Card
+Game *-- Bank
+
+@enduml

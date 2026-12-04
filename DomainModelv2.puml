@@ -1,0 +1,36 @@
+@startuml
+title Domain diagram
+hide members
+hide circle
+
+object Service
+object User
+object Event
+object Registration
+object HelpRequest
+object Match
+object Comment
+object Categories
+object Profile
+
+
+Service *-- "0..*"User: has
+User *-- "1"Profile:has
+User *-- "0..*"Match:has
+User *-- "0..*"HelpRequest:makes
+User *-- "0..*"Registration:makes
+User *-- "0..*"Categories:prefers
+Event *-- "1..*"Categories:has
+HelpRequest *-- "1..*"Categories:has
+Event *-- "1..*"Registration:has
+Event *-- "0..*"Comment:has
+
+'User "1" --> "0..*" Relatives : has
+'User "1" -- "0..*" Registration : makes
+'Event "1" -- "0..*" Registration : has
+'User "1" -- "0..*" ForumThread : creates
+'ForumThread "1" -- "1..*" Post : contains
+'User "1" -- "0..*" Post : writes
+'User "1" -- "0..*" HelpRequest : makes
+'Helper "0..1" -- "0..*" HelpRequest : handles
+@enduml
