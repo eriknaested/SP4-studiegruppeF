@@ -1,20 +1,31 @@
 @startuml
-'https://plantuml.com/sequence-diagram
+title Domænemodel
+hide members
+hide circle
 
-object user
-object menu
-object eventBrowser
-object forum
-object helpConnector
-object profilerManager
-object matchmaker
+class User
+class Profile
+class Match
+class Event
+class Registration
+class HelpRequest
+class Category
+class Comment
 
-user --> menu
-menu --> eventBrowser
-menu --> forum
-menu --> helpConnector
-menu --> profilerManager
-menu --> matchmaker
+User "1" -- "1" Profile : har
+User "0..*" -- "0..*" Category : interesserer sig for
+User "2" -- "0..*" Match : indgår i
 
+User "1" -- "0..*" Registration : foretager
+Event "1" -- "0..*" Registration : har
+
+User "1" -- "0..*" HelpRequest : opretter
+User "0..1" -- "0..*" HelpRequest : håndterer
+
+User "1" -- "0..*" Comment : skriver
+Event "1" -- "0..*" Comment : har
+
+Category "1" -- "0..*" Event : kategoriserer
+Category "1" -- "0..*" HelpRequest : kategoriserer
 
 @enduml
