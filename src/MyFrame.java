@@ -7,7 +7,6 @@ public class MyFrame extends JFrame {
 
     Color softRed = new Color(85, 53, 57);
 
-
     MyFrame(String title, String imagePath){
 //        Border border = BorderFactory.createLineBorder(Color.red);
 //        JLabel label = new JLabel();
