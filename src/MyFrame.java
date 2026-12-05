@@ -12,7 +12,6 @@ public class MyFrame extends JFrame {
     Color softBlue = new Color(56, 85, 120);
     JButton button;
 
-
     MyFrame(String title, String imagePath){
 //        Border border = BorderFactory.createLineBorder(Color.red);
 //        JLabel label = new JLabel();
