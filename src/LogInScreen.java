@@ -34,7 +34,8 @@ public class LogInScreen extends GUI{
         JPasswordField passwordField = makePasswordField();
         JLabel passwordLabel = makeLabel("Adgangskode");
         passwordLabel.setLabelFor(passwordField);
-
+        passwordLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        passwordField.setAlignmentX(Component.LEFT_ALIGNMENT);
         passwordField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         textFieldContainer.add(passwordLabel);
         textFieldContainer.add(passwordField);

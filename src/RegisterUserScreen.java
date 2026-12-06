@@ -23,6 +23,8 @@ public class RegisterUserScreen extends GUI{
         textFieldContainer.setPreferredSize(new Dimension(550, 500));
 
         addFields(textFieldContainer);
+        root.add(makeButton("Gå tilbage", () -> screens.show("start")), BorderLayout.SOUTH);
+
 
         root.add(center);
 
