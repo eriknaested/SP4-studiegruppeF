@@ -1,0 +1,234 @@
+@startuml
+!pragma layout smetana
+
+class Main{
++ static void main()
+}
+
+class Service{
+ - String name
+ - ArrayList<User> users
+ - User currentUser
+ - ArrayList<Event> events
+
+  + Service(String name)
+
+  + void startSession()
+  + void endSession()
+  - void loadData()
+
+  + User registerUser(String username, String password, String email, int birthYear)
+  + boolean login(String username, String password)
+  + void logout()
+  + User getCurrentUser()
+  + void updateProfile(User u, String displayName, String bio)
+  + ArrayList<User> getUsers()
+  - boolean isUsernameTaken(String username)
+
+  '+ Event createEvent(Information info, Organizer organizer)
+  + Event getEvent(int eventID)
+  + ArrayList<Event> getEvents()
+  + ArrayList<Event> searchEvents(String keyword)
+
+  + boolean joinEvent(User u, Event e)
+  + void leaveEvent(User u, Event e)
+  + ArrayList<Event> getEventsForUser(User u)
+
+  + Comment addComment(User u, Event e, String text)
+  + void deleteComment(Event e, Comment c)
+
+  + void exportEvents(String path)
+}
+
+class User{
+ - int ID
+ - String username
+ - String password
+ - String email
+ - String birthYear
+ - Profile profile
+ - ArrayList<Event> events
+
+  + User(int ID, String username, String password, String email, int birthYear)
+  + boolean checkPassword(String password)
+  + void joinEvent(Event e)
+  + void leaveEvent(Event e)
+  + int getAge()
+  + String toString()
+  + int getID()
+  + String getUsername()
+  + String getEmail()
+  + Profile getProfile()
+  + void setProfile(Profile p)
+  + ArrayList<Event> getEvents()
+}
+
+class Profile{
+ - String displayName
+ - String bio
+ - String imagePath
+
+  + Profile(String displayName, String bio)
+  + String toString()
+  + String getDisplayName()
+  + void setDisplayName(String displayName)
+  + String getBio()
+  + void setBio(String bio)
+  + String getImagePath()
+  + void setImagePath(String imagePath)
+}
+
+class Event{
+ - int ID
+ - Information information
+ - ArrayList<Organizer> organizers
+ - ArrayList<User> participants
+ - ArrayList<Comment> comments
+
+  + Event(int ID, Information information, Organizer organizer)
+  + boolean isFull()
+  + void addComment(Comment c)
+  + String toString()
+  + int getID()
+  + Information getInformation()
+  + void setInformation(Information info)
+  + ArrayList<Organizer> getOrganizers()
+  + ArrayList<User> getParticipants()
+  + ArrayList<Comment> getComments()
+}
+
+class Information{
+ - String title
+ - String description
+ - String location
+ - LocalDateTime startTime
+ - LocalDateTime endTime
+ - int maxParticipants
+ - ArrayList<String> categories
+
+  + Information(String title, String description, String location, LocalDateTime startTime, LocalDateTime endTime, int maxParticipants)
+  + boolean hasEnded()
+  + String toString()
+  + String getTitle()
+  + String getDescription()
+  + String getLocation()
+  + LocalDateTime getStartTime()
+  + LocalDateTime getEndTime()
+  + int getMaxParticipants()
+}
+
+class Organizer{
+ - int ID
+ - String name
+
+  + Organizer(int ID, String name)
+  + String toString()
+  + int getID()
+  + String getName()
+}
+
+class Comment{
+ - int ID
+ - String text
+ - LocalDateTime createdAt
+ - User author
+
+  + Comment(int ID, String text, User author)
+  + String toString()
+  + int getID()
+  + String getText()
+  + User getAuthor()
+  + LocalDateTime getCreatedAt()
+}
+
+package "gui" {
+class MainWindow{
+ - Service service
+
+  + MainWindow(Service service)
+  + void show()
+  + void showLogin()
+  + void showEventList()
+  + void showEventDetails(Event e)
+  + void showProfile(User u)
+  + void showMessage(String msg)
+}
+
+class EventListView{
+ + void displayEvents(ArrayList<Event> events)
+ + Event getSelectedEvent()
+}
+
+class EventDetailView{
+ + void displayEvent(Event e)
+ + void displayComments(ArrayList<Comment> comments)
+ + String getCommentText()
+}
+
+class ProfileView{
+ + void displayProfile(Profile p)
+ + String getEnteredDisplayName()
+ + String getEnteredBio()
+}
+}
+
+package "util" {
+
+class FileIO{
++ArrayList<String> readData(String path)
++void saveData(ArrayList<String> data, String path, String header)
+
+ + ArrayList<String> readData(String path)
+ + void saveData(ArrayList<String> data, String path, String header)
+}
+
+
+class DBManager{
+ - String url
+ - Connection connection
+
+  + DBManager(String url)
+  + void connect()
+  + void close()
+  - void createTables()
+
+  'Brugere
+  + void saveUser(User u)
+  + void updateUser(User u)
+  + ArrayList<User> loadUsers()
+
+  'Events
+  + void saveEvent(Event e)
+  + void updateEvent(Event e)
+  + void deleteEvent(int eventID)
+  + ArrayList<Event> loadEvents()
+
+  'Deltagelse, arrangører og kommentarer
+  + void saveParticipant(int userID, int eventID)
+  + void deleteParticipant(int userID, int eventID)
+  + void saveOrganizer(Organizer o, int eventID)
+  + void saveComment(Comment c, int eventID)
+  + void deleteComment(int commentID)
+}
+}
+
+Main *-- Service
+Main *-- MainWindow
+MainWindow --> Service : uses
+MainWindow *-- EventListView
+MainWindow *-- EventDetailView
+MainWindow *-- ProfileView
+
+Service *-- User: 0..*
+Service o-- DBManager : uses
+Service o-- FileIO: uses
+User *-- Profile: 1
+User "0..*" -- "0..*" Event : joins
+Event *-- Information: 1
+Event o-- Organizer: 1..*
+Event *-- Comment: 0..*
+User -- Comment
+
+DBManager ..> Event : saves/loads
+
+@enduml

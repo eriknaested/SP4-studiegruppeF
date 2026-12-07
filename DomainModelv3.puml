@@ -1,0 +1,22 @@
+@startuml
+title Domain diagram
+hide members
+hide circle
+
+object Service
+object User
+object Event
+object Comment
+object Profile
+object Information
+object Organizer
+
+Service --* "0..*"User: has
+User --* "1"Profile:has
+User --o "0.."Event:joins
+Event --* "0..*"Comment:contains
+Event --* Information:has
+Event --o "1.."Organizer:has
+User --o "0.."Comment:makes
+
+@enduml

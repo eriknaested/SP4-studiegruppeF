@@ -6,9 +6,7 @@ actor senior
 
 usecase StartProgram
 usecase ChooseOption
-usecase FindMatches
 usecase BrowseEvents
-usecase ManageTasks
 usecase Logout
 usecase ManageProfile
 
@@ -16,9 +14,7 @@ usecase ManageProfile
 senior --> StartProgram
 StartProgram --> ChooseOption
 
-ChooseOption <--> FindMatches
 ChooseOption <--> BrowseEvents
-ChooseOption <--> ManageTasks
 ChooseOption <--> ManageProfile
 ChooseOption --> Logout
 
