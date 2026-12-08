@@ -51,7 +51,7 @@ class User{
  - String imagePath
  - ArrayList<Event> events
 
-  + User(int ID, String username, String password, String email, int birthYear)
+  + User(int id, String name, String username, String password, String email, int birthYear, String bio, String imagePath, ArrayList<Event> events)
   + boolean checkPassword(String password)
   + void joinEvent(Event e)
   + void leaveEvent(Event e)

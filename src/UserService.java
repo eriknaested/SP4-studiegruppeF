@@ -16,12 +16,11 @@ public class UserService {
         return savedUser != null && Arrays.equals(savedUser.getPassword(), password);  //getPassword() i User skal returnere en char[]
     }
 
-    public boolean userRegister(int id, String name, String username, String password, String email, int birthYear) {
-        User user = new User(id, name, username, password, email, birthYear);
-
+    public boolean userRegister(String name, String username, char[] password, String email, int birthYear) {
         if (users.containsKey(username)) {
             return false; //Returnerer false, hvis username eksisterer
         } else {
+            User user = new User(name, username, password, email, birthYear, null, null, null);
             users.put(username, user);
             saveManager.saveUsers(users);
             return true;

@@ -14,7 +14,7 @@ public class FileIO {
             Scanner scan = new Scanner(file);
             scan.nextLine();//skip header
 
-            int counter =0;
+            int counter = 0;
             while(scan.hasNextLine()){
                 String s = scan.nextLine();
                 data[counter] = s;

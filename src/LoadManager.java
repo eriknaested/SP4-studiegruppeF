@@ -1,4 +1,3 @@
-import javax.print.attribute.standard.Media;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -15,7 +14,7 @@ public class LoadManager {
             int id = Integer.parseInt(values[0].trim());
             String name = values[1].trim();
             String username = values[2].trim();
-            String password = values[3].trim();
+            char[] password = values[3].toCharArray();
             String email = values[4].trim();
             int birthYear = Integer.parseInt(values[5].trim());
             String bio = values[6].trim();
@@ -27,7 +26,7 @@ public class LoadManager {
                 events.add(convertStringToEvent(e));
             }
 
-            User u = new User(id, name, username, password, email, birthYear, bio, imagePath, events);
+            User u = new User(name, username, password, email, birthYear, bio, imagePath, events);
             users.put(username, u);
         }
         return users;
