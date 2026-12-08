@@ -22,7 +22,7 @@ public class Event {
         this.organizers = new ArrayList<>();
         this.participants = new ArrayList<>();
         this.comments = new ArrayList<>();
-        this.organizers.add(organizers);
+        this.organizers.addAll(organizers); //claude siger addAll(organziers), jeg sagde add(organizers)
     }
 
     public boolean isFull() {
@@ -44,15 +44,13 @@ public class Event {
     }
 
     public void setInformation(Information info) {
-        if (info != null) {
+        if (info == null) {
             throw new IllegalArgumentException("Information kan ikke være tom");
         }
         //V V V V V claude siger V V V V V return info; er ikke rigtigt åbenbart
         this.information = info;
     }
 
-    /*
-    remove og add participants (stod ikke i diagrammet)
     public boolean removeParticipant(User u) {
         return participants.remove(u);
     }
@@ -64,8 +62,6 @@ public class Event {
         participants.add(u);
         return true;
     }
-
-    */
 
     //V V V V V claude hjalp med arraylist returns V V V V V
 
