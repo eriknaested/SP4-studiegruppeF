@@ -1,6 +1,5 @@
 import javax.swing.*;
 import java.awt.*;
-import java.util.Enumeration;
 
 public abstract class GUI {
 

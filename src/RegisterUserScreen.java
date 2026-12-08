@@ -5,7 +5,6 @@ import java.time.Year;
 
 public class RegisterUserScreen extends GUI{
 
-
     protected RegisterUserScreen(ScreenManager screens) {
         super(screens);
     }
@@ -25,9 +24,7 @@ public class RegisterUserScreen extends GUI{
         addFields(textFieldContainer);
         root.add(makeButton("Gå tilbage", () -> screens.show("start")), BorderLayout.SOUTH);
 
-
         root.add(center);
-
     }
 
     private void addFields(JPanel panel) {

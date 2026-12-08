@@ -1,1 +1,1 @@
-id, name, username, password, email, birthYear
+id;name;username;password;email;birthYear;bio,imagePath,eventIds

@@ -1,39 +1,41 @@
 import java.util.ArrayList;
 
 public class Event {
+    private static int idCounter = 0;
     private int ID;
+    private String title;
     private Information information;
-    private ArrayList<Organizer> organizers;
+    private String organizer;
     private ArrayList<User> participants;
-    private ArrayList<Comment> comments;
+//    private ArrayList<Comment> comments;
 
-    public Event(int ID, Information information, ArrayList<Organizer> organizers) {
+    public Event(String title, Information information, String organizer) {
 
         if (information == null) {
             throw new IllegalArgumentException("Eventet skal have en beskrivelse");
         }
 
-        if (organizers == null) {
-            throw new IllegalArgumentException("Eventet skal have mindst en stiftet");
+        if (organizer == null) {
+            throw new IllegalArgumentException("Eventet skal have mindst en arrangør");
         }
-
-        this.ID = ID;
+        this.title = title;
+        idCounter++;
+        this.ID = idCounter;
         this.information = information;
-        this.organizers = new ArrayList<>();
+        this.organizer = organizer;
         this.participants = new ArrayList<>();
-        this.comments = new ArrayList<>();
-        this.organizers.add(organizers);
+        //this.comments = new ArrayList<>();
     }
 
     public boolean isFull() {
         return participants.size() >= information.getMaxParticipants();
     }
 
-    public void addComment(Comment c) {
-        if (c != null) {
-            comments.add(c);
-        }
-    }
+//    public void addComment(Comment c) {
+//        if (c != null) {
+//            comments.add(c);
+//        }
+//    }
 
     public int getID() {
         return ID;
@@ -69,17 +71,18 @@ public class Event {
 
     //V V V V V claude hjalp med arraylist returns V V V V V
 
-    public ArrayList<Organizer> getOrganizers() {
-        return new ArrayList<>(organizers);
+
+    public String getOrganizer() {
+        return organizer;
     }
 
     public ArrayList<User> getParticipants() {
         return new ArrayList<>(participants);
     }
 
-    public ArrayList<Comment> getComments() {
-        return new ArrayList<>(comments);
-    }
+//    public ArrayList<Comment> getComments() {
+//        return new ArrayList<>(comments);
+//    }
 
     @Override
     public String toString() {

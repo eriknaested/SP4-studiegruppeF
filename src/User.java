@@ -1,6 +1,4 @@
-import jdk.jfr.Event;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Arrays;
 
 public class User {
@@ -13,10 +11,10 @@ public class User {
     private int birthYear;
     private String bio;
     private String imagePath;
-    private ArrayList<Event> events;
+    private int[] eventIds;
     private static int idCounter = 0;
 
-    User(String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, ArrayList<Event> events) {
+    User(String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, int[] eventIds) {
         idCounter++;
         this.id = idCounter;
         this.name = name;
@@ -26,7 +24,7 @@ public class User {
         this.birthYear = birthYear;
         this.bio = bio;
         this.imagePath = imagePath;
-        this.events = events;
+        this.eventIds = eventIds;
     }
 
     public boolean checkPassword(char[] password) {
@@ -88,6 +86,10 @@ public class User {
     }
 
     public String toCSV() {
-        return name + ";" + username + ";" + Arrays.toString(password) + ";" + email + ";" + birthYear + ";" +  bio + ";" + imagePath + ";" + events.toString();
+        StringBuilder stringEvents = new StringBuilder();
+        for (int i : eventIds) {
+            stringEvents.append(i).append(",");
+        }
+        return name + ";" + username + ";" + Arrays.toString(password) + ";" + email + ";" + birthYear + ";" +  bio + ";" + imagePath + ";" + stringEvents;
     }
 }
