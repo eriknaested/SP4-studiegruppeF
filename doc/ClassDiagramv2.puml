@@ -42,11 +42,11 @@ class Service{
 
 class User{
  - int ID
+ - String name
  - String username
  - String password
  - String email
- - String birthYear
- - Profile profile
+ - int birthYear
  - String bio
  - String imagePath
  - ArrayList<Event> events
@@ -60,8 +60,6 @@ class User{
   + int getID()
   + String getUsername()
   + String getEmail()
-  + Profile getProfile()
-  + void setProfile(Profile p)
   + ArrayList<Event> getEvents()
   + String getBio()
   + void setBio(String bio)
