@@ -40,6 +40,16 @@ class Service{
   + void exportEvents(String path)
 }
 
+class UserService{
+- HashMap<String, User> users
+- LoadManager loadManager;
+- SaveManager saveManager;
+
++ UserService()
++ boolean userLogin(String username, char[] password)
++ boolean userRegister(String name, String username, char[] password, String email, int birthYear)
+}
+
 class User{
  - int ID
  - String name

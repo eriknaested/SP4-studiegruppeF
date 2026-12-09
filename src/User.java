@@ -59,6 +59,10 @@ public class User {
 //        return events;
 //    }
 
+    public int[] getEventIds() {
+        return eventIds;
+    }
+
     public char[] getPassword() {
         return password.clone();
     }
@@ -98,6 +102,10 @@ public class User {
 
     public void setImagePath(String imagePath) {
         this.imagePath = imagePath;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String toCSV() {

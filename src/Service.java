@@ -1,23 +1,28 @@
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Service {
 
     private String name;
-    private ArrayList<User> users;
+    private HashMap<String, User> users;
     private User currentUser;
     private ArrayList<Event> events;
 
     private DBManager dbManager;
+    private LoadManager loadManager;
+    private SaveManager saveManager;
 
     // Constructor
     public Service(String name) {
         this.name = name;
-        this.users = new ArrayList<>();
+        this.users = new HashMap<>();
         this.events = new ArrayList<>();
         this.currentUser = null;
 
         this.dbManager = new DBManager("jdbc:sqlite:database.db");
+        this.loadManager = new LoadManager();
+        this.saveManager = new SaveManager();
 
         startSession();
     }
@@ -35,47 +40,8 @@ public class Service {
 
     // Loads data from database
     private void loadData() {
-        users = dbManager.loadUsers();
+        users = loadManager.loadUsers();
         events = dbManager.loadEvents();
-    }
-
-    // Registers a new user
-    public User registerUser(String username, String password,
-                             String email, int birthYear) {
-
-        if (isUsernameTaken(username)) {
-            return null;
-        }
-
-        int newID = users.size() + 1;
-
-        User user = new User(newID, username, password, email, birthYear);
-
-        users.add(user);
-        dbManager.saveUser(user);
-
-        return user;
-    }
-
-    // Logs in a user
-    public boolean login(String username, String password) {
-
-        for (User user : users) {
-
-            if (user.getUsername().equals(username)
-                    && user.checkPassword(password)) {
-
-                currentUser = user;
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    // Logs out the current user
-    public void logout() {
-        currentUser = null;
     }
 
     // Returns the currently logged-in user
@@ -84,25 +50,23 @@ public class Service {
     }
 
     // Updates a user's profile
-    public void updateProfile(User user, String displayName, String bio) {
+    public void updateUser(String username, String bio) {
 
-        Profile profile = user.getProfile();
+        currentUser.setUsername(username);
+        currentUser.setBio(bio);
 
-        profile.setDisplayName(displayName);
-        profile.setBio(bio);
-
-        dbManager.updateUser(user);
+        saveManager.saveUsers(users);
     }
 
     // Returns all users
-    public ArrayList<User> getUsers() {
+    public HashMap<String, User> getUsers() {
         return users;
     }
 
     // Checks whether a username already exists
     private boolean isUsernameTaken(String username) {
 
-        for (User user : users) {
+        for (User user : users.values()) {
             if (user.getUsername().equalsIgnoreCase(username)) {
                 return true;
             }
