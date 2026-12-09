@@ -81,6 +81,7 @@ class Event{
   + int getID()
   + Information getInformation()
   + void setInformation(Information info)
+  '+ ArrayList<Organizer> getOrganizers()
   + ArrayList<User> getParticipants()
   + ArrayList<Comment> getComments()
 }
@@ -165,7 +166,6 @@ class DBManager{
  - String url
  - Connection connection
 
-  + DBManager(String url)
   + void connect()
   + void close()
   - void createTables()
@@ -201,6 +201,7 @@ Service o-- DBManager : uses
 Service o-- FileIO: uses
 User "0..*" -- "0..*" Event : joins
 Event *-- Information: 1
+
 Event *-- Comment: 0..*
 User -- Comment
 
