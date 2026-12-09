@@ -1,5 +1,8 @@
+package utility;
+
+import model.User;
+
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 
 public class LoadManager {
@@ -8,7 +11,7 @@ public class LoadManager {
 
     public HashMap<String, User> loadUsers() {
         ArrayList<String> userData = io.readData("data/users/users.csv", true);
-        HashMap<String,User> users = new HashMap<>();
+        HashMap<String, User> users = new HashMap<>();
 
         if (userData == null) {
             return users;
@@ -47,7 +50,7 @@ public class LoadManager {
         return users;
     }
 
-//    public Event convertStringToEvent(String s) {
+//    public model.Event convertStringToEvent(String s) {
 //        String event = s;
 //
 //        return event;

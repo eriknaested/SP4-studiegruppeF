@@ -1,3 +1,7 @@
+package gui;
+
+import utility.ScreenManager;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -9,7 +13,6 @@ public class StartScreen extends GUI {
 
     @Override
     protected void buildContent() {
-        JPanel header = makeHeader("PensionistHub");
 
         JPanel center = makePanel();
         center.setLayout(new FlowLayout());
@@ -19,6 +22,8 @@ public class StartScreen extends GUI {
 
         buttonLogIn.setPreferredSize(bigButtonSize);
         buttonRegisterUser.setPreferredSize(bigButtonSize);
+        buttonLogIn.setFont(Theme.BODY_LARGE);
+        buttonRegisterUser.setFont(Theme.BODY_LARGE);
 
         center.add(buttonLogIn);
         center.add(buttonRegisterUser);

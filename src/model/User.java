@@ -1,6 +1,7 @@
+package model;
+
 import java.time.LocalDate;
 import java.util.Arrays;
-import java.util.stream.Collectors;
 
 public class User {
 
@@ -21,7 +22,7 @@ public class User {
     }
 
     //constructor til at loade eksisterende brugere
-    User(int id, String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, int[] eventIds) {
+    public User(int id, String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, int[] eventIds) {
 
         this.id = id;
         this.name = name;
@@ -46,16 +47,16 @@ public class User {
         return Arrays.equals(password, this.password);
     }
 
-//    public void joinEvent(Event e) {
+//    public void joinEvent(model.Event e) {
 //
 //    }
 
 
-//    public leaveEvent (Event e) {
+//    public leaveEvent (model.Event e) {
 //
 //    }
 
-//    public ArrayList<Event> getEvents() {
+//    public ArrayList<model.Event> getEvents() {
 //        return events;
 //    }
 
@@ -133,5 +134,13 @@ public class User {
             imagePathText = imagePath;
         }
         return id + ";" + name + ";" + username + ";" + new String(password) + ";" + email + ";" + birthYear + ";" +  bioText + ";" + imagePathText + ";" + events;
+    }
+
+    public void joinEvent(Event event) {
+        event.getParticipants().add(this);
+    }
+
+    public void leaveEvent(Event event) {
+        event.getParticipants().remove(this);
     }
 }

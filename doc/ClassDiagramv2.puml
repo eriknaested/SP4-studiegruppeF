@@ -25,7 +25,7 @@ class Service{
   + ArrayList<User> getUsers()
   - boolean isUsernameTaken(String username)
 
-  '+ Event createEvent(Information info, Organizer organizer)
+  '+ model.Event createEvent(model.Information info, Organizer organizer)
   + Event getEvent(int eventID)
   + ArrayList<Event> getEvents()
   + ArrayList<Event> searchEvents(String keyword)

@@ -25,12 +25,12 @@ HelpRequest *-- "1..*"Categories:has
 Event *-- "1..*"Registration:has
 Event *-- "0..*"Comment:has
 
-'User "1" --> "0..*" Relatives : has
-'User "1" -- "0..*" Registration : makes
-'Event "1" -- "0..*" Registration : has
-'User "1" -- "0..*" ForumThread : creates
+'model.User "1" --> "0..*" Relatives : has
+'model.User "1" -- "0..*" Registration : makes
+'model.Event "1" -- "0..*" Registration : has
+'model.User "1" -- "0..*" ForumThread : creates
 'ForumThread "1" -- "1..*" Post : contains
-'User "1" -- "0..*" Post : writes
-'User "1" -- "0..*" HelpRequest : makes
+'model.User "1" -- "0..*" Post : writes
+'model.User "1" -- "0..*" HelpRequest : makes
 'Helper "0..1" -- "0..*" HelpRequest : handles
 @enduml

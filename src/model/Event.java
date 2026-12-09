@@ -1,3 +1,5 @@
+package model;
+
 import java.util.ArrayList;
 
 public class Event {
@@ -47,7 +49,7 @@ public class Event {
 
     public void setInformation(Information info) {
         if (info != null) {
-            throw new IllegalArgumentException("Information kan ikke være tom");
+            throw new IllegalArgumentException("model.Information kan ikke være tom");
         }
         //V V V V V claude siger V V V V V return info; er ikke rigtigt åbenbart
         this.information = info;
@@ -55,11 +57,11 @@ public class Event {
 
     /*
     remove og add participants (stod ikke i diagrammet)
-    public boolean removeParticipant(User u) {
+    public boolean removeParticipant(model.User u) {
         return participants.remove(u);
     }
 
-    public boolean addParticipant(User u) {
+    public boolean addParticipant(model.User u) {
         if (isFull()) {
             return false;
         }
@@ -86,6 +88,6 @@ public class Event {
 
     @Override
     public String toString() {
-        return "Event ID" + ID + ": " + information + "\n" + "Tilmeldte: " + participants.size() + "/" + information.getMaxParticipants();
+        return "model.Event ID" + ID + ": " + information + "\n" + "Tilmeldte: " + participants.size() + "/" + information.getMaxParticipants();
     }
 }

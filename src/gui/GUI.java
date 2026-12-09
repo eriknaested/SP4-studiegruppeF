@@ -1,3 +1,8 @@
+package gui;
+
+import service.UserService;
+import utility.ScreenManager;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -13,10 +18,12 @@ public abstract class GUI{
 
     protected GUI(ScreenManager screens) {
         this.screens = screens;
+
     }
 
     public final JPanel build() {
         root = new JPanel(new BorderLayout());
+        JPanel header = makeHeader("PensionistHub");
         buildContent();
         bindEvents();
 
@@ -25,9 +32,9 @@ public abstract class GUI{
 
     protected abstract void buildContent();
     protected void bindEvents() {}           // default: do nothing
-    protected void onShow() {}               // called when screen becomes visible
+    public void onShow() {}               // called when screen becomes visible
 
-    // Shared helpers that StartScreen, MainScreen, etc. can reuse
+    // Shared helpers that gui.StartScreen, gui.MainScreen, etc. can reuse
     protected JButton makeButton(String text, Runnable action) {
         JButton b = new JButton(text);
         b.setBackground(Theme.BACKGROUND);
@@ -88,6 +95,10 @@ public abstract class GUI{
         JComboBox<Integer> comboBox = new JComboBox<>();
         comboBox.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
         return comboBox;
+    }
+
+    public void onLogOutClicked() {
+        screens.show("start");
     }
 
 }

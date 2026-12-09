@@ -1,6 +1,16 @@
+package service;
+
+import model.Event;
+import model.User;
+import utility.FileIO;
+import utility.LoadManager;
+import utility.SaveManager;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Service {
 
@@ -9,7 +19,7 @@ public class Service {
     private User currentUser;
     private ArrayList<Event> events;
 
-    private DBManager dbManager;
+//    private DBManager dbManager;
     private LoadManager loadManager;
     private SaveManager saveManager;
 
@@ -20,7 +30,7 @@ public class Service {
         this.events = new ArrayList<>();
         this.currentUser = null;
 
-        this.dbManager = new DBManager("jdbc:sqlite:database.db");
+//        this.dbManager = new DBManager("jdbc:sqlite:database.db");
         this.loadManager = new LoadManager();
         this.saveManager = new SaveManager();
 
@@ -29,19 +39,19 @@ public class Service {
 
     // Starts the application session
     public void startSession() {
-        dbManager.connect();
+//        dbManager.connect();
         loadData();
     }
 
     // Ends the application session
     public void endSession() {
-        dbManager.close();
+//        dbManager.close();
     }
 
     // Loads data from database
     private void loadData() {
         users = loadManager.loadUsers();
-        events = dbManager.loadEvents();
+//        events = dbManager.loadEvents();
     }
 
     // Returns the currently logged-in user
@@ -116,12 +126,20 @@ public class Service {
             return false;
         }
 
-        if (user.getEvents().contains(event)) {
+        boolean isAttending = false;
+        for (int id : user.getEventIds()) {
+            if (id == event.getID()) {
+                isAttending = true;
+                break;
+            }
+        }
+
+        if (isAttending) {
             return false;
         }
 
         user.joinEvent(event);
-        dbManager.saveParticipant(user.getID(), event.getID());
+//        dbManager.saveParticipant(user.getId(), event.getID());
 
         return true;
     }
@@ -131,21 +149,21 @@ public class Service {
 
         if (user != null && event != null) {
             user.leaveEvent(event);
-            dbManager.deleteParticipant(user.getID(), event.getID());
+//            dbManager.deleteParticipant(user.getID(), event.getID());
         }
     }
 
     // Returns events for a specific user
     public ArrayList<Event> getEventsForUser(User user) {
+        Set<Integer> userEventIds = Arrays.stream(user.getEventIds()).boxed().collect(Collectors.toSet());
 
         ArrayList<Event> result = new ArrayList<>();
 
         for (Event event : events) {
-            if (user.getEvents().contains(event)) {
+            if (userEventIds.contains(event.getID())) {
                 result.add(event);
             }
         }
-
         return result;
     }
 

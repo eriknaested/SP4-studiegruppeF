@@ -1,0 +1,70 @@
+@startuml
+!pragma layout smetana
+
+class Main{
++ static void main()
+}
+
+package gui {
+
+    abstract class GUI
+    class LogInScreen
+    class MainScreen
+    class RegisterUserScreen
+    class StartScreen
+    class ViewEventsScreen
+    class ViewUserScreen
+    class Theme
+
+}
+
+package model{
+    class Event
+    class Information
+    class User
+}
+
+package service{
+    class Service
+    class UserService
+}
+
+package utility{
+    class FileIO
+    class LoadManager
+    class SaveManager
+    class ScreenManager
+}
+
+package db {
+    class DBManager
+}
+
+GUI <|-- StartScreen
+GUI <|-- LogInScreen
+GUI <|-- MainScreen
+GUI <|-- RegisterUserScreen
+GUI <|-- ViewEventsScreen
+GUI <|-- ViewUserScreen
+GUI -> Theme
+
+Main --> ScreenManager
+ScreenManager --> GUI
+
+LoadManager -> FileIO
+SaveManager -> FileIO
+SaveManager -> User
+LoadManager -> User
+
+Event *-- Information
+User -> Event
+
+UserService --> LoadManager
+UserService --> SaveManager
+
+Service --> User
+Service --> Event
+Service --> DBManager
+
+
+@enduml

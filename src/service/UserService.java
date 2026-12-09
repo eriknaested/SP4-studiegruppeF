@@ -1,3 +1,9 @@
+package service;
+
+import model.User;
+import utility.LoadManager;
+import utility.SaveManager;
+
 import java.util.Arrays;
 import java.util.HashMap;
 
@@ -13,7 +19,7 @@ public class UserService {
 
     public boolean userLogin(String username, char[] password) {
         User savedUser = users.get(username);
-        return savedUser != null && Arrays.equals(savedUser.getPassword(), password);  //getPassword() i User skal returnere en char[]
+        return savedUser != null && Arrays.equals(savedUser.getPassword(), password);  //getPassword() i model.User skal returnere en char[]
     }
 
     public boolean userRegister(String name, String username, char[] password, String email, int birthYear) {

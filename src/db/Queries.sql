@@ -34,7 +34,7 @@ FROM events e
 WHERE p.user_id = ?
 ORDER BY e.start_time;
 
---Alle kategorier. Til Eriks GUI
+--Alle kategorier. Til Eriks gui.GUI
 SELECT name FROM categories ORDER BY name;
 
 --Events i én kategori. Når man skal søge i consollen bruger man '' og skal have første bogstav stort.

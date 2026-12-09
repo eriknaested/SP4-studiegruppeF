@@ -1,6 +1,9 @@
+package gui;
+
+import utility.ScreenManager;
+
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ComponentEvent;
 import java.time.Year;
 
 public class RegisterUserScreen extends GUI{
@@ -11,7 +14,7 @@ public class RegisterUserScreen extends GUI{
     JTextField emailField;
     JComboBox<Integer> birthYearBox;
 
-    protected RegisterUserScreen(ScreenManager screens) {
+    public RegisterUserScreen(ScreenManager screens) {
         super(screens);
     }
 
@@ -102,7 +105,7 @@ public class RegisterUserScreen extends GUI{
     }
 
     @Override
-    protected void onShow() {
+    public void onShow() {
         nameField.setText("");
         usernameField.setText("");
         passwordField.setText("");

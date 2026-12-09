@@ -1,6 +1,9 @@
+package gui;
+
+import utility.ScreenManager;
+
 import javax.swing.*;
 import java.awt.*;
-import java.lang.reflect.Array;
 import java.util.Arrays;
 
 public class LogInScreen extends GUI{
@@ -8,7 +11,7 @@ public class LogInScreen extends GUI{
     JTextField usernameField;
     JPasswordField passwordField;
 
-    protected LogInScreen(ScreenManager screens) {
+    public LogInScreen(ScreenManager screens) {
         super(screens);
     }
 
@@ -73,7 +76,7 @@ public class LogInScreen extends GUI{
     }
 
     @Override
-    protected void onShow() {
+    public void onShow() {
         usernameField.setText("");
         passwordField.setText("");
     }

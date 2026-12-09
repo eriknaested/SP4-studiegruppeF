@@ -1,3 +1,6 @@
+import gui.*;
+import utility.ScreenManager;
+
 import javax.swing.*;
 
 public class Main {
@@ -13,10 +16,7 @@ public class Main {
 
         ScreenManager screens = new ScreenManager(frame);
 
-        screens.register("start", new StartScreen(screens));
-        screens.register("main", new MainScreen(screens));
-        screens.register("log in", new LogInScreen(screens));
-        screens.register("register", new RegisterUserScreen(screens));
+        screens.registerScreens();
 
         screens.show("start");
         frame.setVisible(true);
