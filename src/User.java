@@ -1,0 +1,129 @@
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.stream.Collectors;
+
+public class User {
+
+    private int id;
+    private String name;
+    private String username;
+    private char[] password;
+    private String email;
+    private int birthYear;
+    private String bio;
+    private String imagePath;
+    private int[] eventIds;
+    private static int idCounter = 0;
+
+    //constructor til nye brugere, ID tælles op
+    public User(String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, int[] eventIds) {
+        this(idCounter, name, username, password, email, birthYear, bio, imagePath, eventIds);
+    }
+
+    //constructor til at loade eksisterende brugere
+    User(int id, String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, int[] eventIds) {
+
+        this.id = id;
+        this.name = name;
+        this.username = username;
+        this.password = password.clone();
+        this.email = email;
+        this.birthYear = birthYear;
+        this.bio = bio;
+        this.imagePath = imagePath;
+        if (eventIds != null) {
+            this.eventIds = eventIds;
+        } else {
+            this.eventIds = new int[0];
+        }
+
+        if (id >= idCounter) {
+            idCounter = id + 1;
+        }
+    }
+
+    public boolean checkPassword(char[] password) {
+        return Arrays.equals(password, this.password);
+    }
+
+//    public void joinEvent(Event e) {
+//
+//    }
+
+
+//    public leaveEvent (Event e) {
+//
+//    }
+
+//    public ArrayList<Event> getEvents() {
+//        return events;
+//    }
+
+    public char[] getPassword() {
+        return password.clone();
+    }
+
+    public int getAge() {
+        return LocalDate.now().getYear() - birthYear;
+    }
+
+    @Override
+    public String toString() {
+        return username + " (" + getAge() + ")";
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
+
+    public String toCSV() {
+        String events = "";
+
+        if (eventIds != null) {
+            StringBuilder stringBuilder = new StringBuilder();
+            for (int i = 0; i < eventIds.length; i++) {
+                stringBuilder.append(eventIds[i]);
+
+                if (i < eventIds.length - 1) {
+                    stringBuilder.append(",");
+                }
+            }
+            events = stringBuilder.toString();
+        }
+
+        String bioText = "";
+        if (bio != null) {
+            bioText = bio;
+        }
+
+        String imagePathText = "";
+        if (imagePath != null) {
+            imagePathText = imagePath;
+        }
+        return id + ";" + name + ";" + username + ";" + new String(password) + ";" + email + ";" + birthYear + ";" +  bioText + ";" + imagePathText + ";" + events;
+    }
+}
