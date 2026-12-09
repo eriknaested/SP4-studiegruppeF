@@ -5,6 +5,12 @@ import java.time.Year;
 
 public class RegisterUserScreen extends GUI{
 
+    JTextField nameField;
+    JTextField usernameField;
+    JPasswordField passwordField;
+    JTextField emailField;
+    JComboBox<Integer> birthYearBox;
+
     protected RegisterUserScreen(ScreenManager screens) {
         super(screens);
     }
@@ -23,12 +29,13 @@ public class RegisterUserScreen extends GUI{
 
         addFields(textFieldContainer);
         root.add(makeButton("Gå tilbage", () -> screens.show("start")), BorderLayout.SOUTH);
+        textFieldContainer.add(makeButton("Registrer bruger", this::onRegisterClicked));
 
         root.add(center);
     }
 
     private void addFields(JPanel panel) {
-        JTextField nameField = makeTextField();
+        nameField = makeTextField();
         JLabel nameLabel = makeLabel("Navn");
         nameLabel.setLabelFor(nameField);
         nameLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -36,7 +43,7 @@ public class RegisterUserScreen extends GUI{
         panel.add(nameLabel);
         panel.add(nameField);
 
-        JTextField usernameField = makeTextField();
+        usernameField = makeTextField();
         JLabel usernameLabel = makeLabel("Brugernavn");
         usernameLabel.setLabelFor(usernameField);
         usernameField.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -44,7 +51,7 @@ public class RegisterUserScreen extends GUI{
         panel.add(usernameLabel);
         panel.add(usernameField);
 
-        JPasswordField passwordField = makePasswordField();
+        passwordField = makePasswordField();
         JLabel passwordLabel = makeLabel("Adgangskode");
         passwordLabel.setLabelFor(passwordField);
         passwordField.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -52,7 +59,7 @@ public class RegisterUserScreen extends GUI{
         panel.add(passwordLabel);
         panel.add(passwordField);
 
-        JTextField emailField = makeTextField();
+        emailField = makeTextField();
         JLabel emailLabel = makeLabel("Email-adresse");
         emailLabel.setLabelFor(emailField);
         emailLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -60,7 +67,7 @@ public class RegisterUserScreen extends GUI{
         panel.add(emailLabel);
         panel.add(emailField);
 
-        JComboBox<Integer> birthYearBox = makeComboBox();
+        birthYearBox = makeComboBox();
         JLabel birthYearLabel = makeLabel("Fødselsår");
         int currentYear = Year.now().getValue();
         int minimumAge = currentYear - 60;
@@ -71,5 +78,35 @@ public class RegisterUserScreen extends GUI{
         birthYearLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(birthYearLabel, Component.LEFT_ALIGNMENT);
         panel.add(birthYearBox, Component.LEFT_ALIGNMENT);
+    }
+
+    public void onRegisterClicked() {
+        String name = nameField.getText();
+        String username = usernameField.getText().trim();
+        char[] password = passwordField.getPassword();
+        String email = emailField.getText().trim();
+        int birthYear = birthYearBox.getItemAt(birthYearBox.getSelectedIndex());
+
+        boolean registerSuccess = userService.userRegister(name, username, password, email, birthYear);
+
+        try {
+            if (registerSuccess) {
+                JOptionPane.showMessageDialog(root, "Registrering lykkedes!");
+                screens.show("main");
+            } else {
+                JOptionPane.showMessageDialog(root, "Brugernavn eksisterer allerede");
+            }
+        } catch (NullPointerException e) {
+
+        }
+    }
+
+    @Override
+    protected void onShow() {
+        nameField.setText("");
+        usernameField.setText("");
+        passwordField.setText("");
+        emailField.setText("");
+        birthYearBox.setToolTipText("");
     }
 }

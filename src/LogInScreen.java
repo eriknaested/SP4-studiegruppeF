@@ -1,7 +1,12 @@
 import javax.swing.*;
 import java.awt.*;
+import java.lang.reflect.Array;
+import java.util.Arrays;
 
 public class LogInScreen extends GUI{
+
+    JTextField usernameField;
+    JPasswordField passwordField;
 
     protected LogInScreen(ScreenManager screens) {
         super(screens);
@@ -11,16 +16,16 @@ public class LogInScreen extends GUI{
     protected void buildContent() {
         JPanel header = makeHeader("PensionistHub");
 
-        JPanel center = makePanel();
-        center.setLayout(new FlowLayout());
+        JPanel centerPanel = makePanel();
+        centerPanel.setLayout(new FlowLayout());
 
         JPanel textFieldContainer = makePanel();
         textFieldContainer.setLayout(new BoxLayout(textFieldContainer, BoxLayout.Y_AXIS));
-        center.add(textFieldContainer, BorderLayout.CENTER);
+        centerPanel.add(textFieldContainer, BorderLayout.CENTER);
         textFieldContainer.setBackground(Theme.BACKGROUND);
         textFieldContainer.setPreferredSize(new Dimension(550, 500));
 
-        JTextField usernameField = makeTextField();
+        usernameField = makeTextField();
         JLabel usernameLabel = makeLabel("Brugernavn");
         usernameLabel.setLabelFor(usernameField);
         usernameLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -31,7 +36,7 @@ public class LogInScreen extends GUI{
 
         textFieldContainer.add(Box.createVerticalStrut(10));
 
-        JPasswordField passwordField = makePasswordField();
+        passwordField = makePasswordField();
         JLabel passwordLabel = makeLabel("Adgangskode");
         passwordLabel.setLabelFor(passwordField);
         passwordLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -45,14 +50,31 @@ public class LogInScreen extends GUI{
         usernameField.setPreferredSize(new Dimension(500, 40));
         passwordField.setPreferredSize(new Dimension(500, 40));
 
-        JButton logInButton = makeButton("Log ind", (/* check for login */) -> screens.show("main"));
-        JButton backButton = makeButton("Gå tilbage", () -> screens.show("start"));
-
+        JButton logInButton = makeButton("Log ind", this::onLoginClicked);
         textFieldContainer.add(logInButton);
-        textFieldContainer.add(backButton);
 
-        root.add(center, BorderLayout.CENTER);
+        root.add(makeButton("Gå tilbage", () -> screens.show("start")), BorderLayout.SOUTH);
+        root.add(centerPanel, BorderLayout.CENTER);
+    }
 
+    public void onLoginClicked() {
+        String username = usernameField.getText().trim();
+        char[] password = passwordField.getPassword();
 
+        boolean loginSuccess = userService.userLogin(username, password);
+        Arrays.fill(password, '\0'); //password ryddes efter brug
+
+        if (loginSuccess) {
+            JOptionPane.showMessageDialog(root, "Login lykkedes!");
+            screens.show("main");
+        } else {
+            JOptionPane.showMessageDialog(root, "Brugernavn eller adgangskode er forkert");
+        }
+    }
+
+    @Override
+    protected void onShow() {
+        usernameField.setText("");
+        passwordField.setText("");
     }
 }

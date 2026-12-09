@@ -1,5 +1,6 @@
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.stream.Collectors;
 
 public class User {
 
@@ -14,9 +15,15 @@ public class User {
     private int[] eventIds;
     private static int idCounter = 0;
 
-    User(String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, int[] eventIds) {
-        idCounter++;
-        this.id = idCounter;
+    //constructor til nye brugere, ID tælles op
+    public User(String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, int[] eventIds) {
+        this(idCounter, name, username, password, email, birthYear, bio, imagePath, eventIds);
+    }
+
+    //constructor til at loade eksisterende brugere
+    User(int id, String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, int[] eventIds) {
+
+        this.id = id;
         this.name = name;
         this.username = username;
         this.password = password.clone();
@@ -24,7 +31,15 @@ public class User {
         this.birthYear = birthYear;
         this.bio = bio;
         this.imagePath = imagePath;
-        this.eventIds = eventIds;
+        if (eventIds != null) {
+            this.eventIds = eventIds;
+        } else {
+            this.eventIds = new int[0];
+        }
+
+        if (id >= idCounter) {
+            idCounter = id + 1;
+        }
     }
 
     public boolean checkPassword(char[] password) {
@@ -86,10 +101,29 @@ public class User {
     }
 
     public String toCSV() {
-        StringBuilder stringEvents = new StringBuilder();
-        for (int i : eventIds) {
-            stringEvents.append(i).append(",");
+        String events = "";
+
+        if (eventIds != null) {
+            StringBuilder stringBuilder = new StringBuilder();
+            for (int i = 0; i < eventIds.length; i++) {
+                stringBuilder.append(eventIds[i]);
+
+                if (i < eventIds.length - 1) {
+                    stringBuilder.append(",");
+                }
+            }
+            events = stringBuilder.toString();
         }
-        return name + ";" + username + ";" + Arrays.toString(password) + ";" + email + ";" + birthYear + ";" +  bio + ";" + imagePath + ";" + stringEvents;
+
+        String bioText = "";
+        if (bio != null) {
+            bioText = bio;
+        }
+
+        String imagePathText = "";
+        if (imagePath != null) {
+            imagePathText = imagePath;
+        }
+        return id + ";" + name + ";" + username + ";" + new String(password) + ";" + email + ";" + birthYear + ";" +  bioText + ";" + imagePathText + ";" + events;
     }
 }

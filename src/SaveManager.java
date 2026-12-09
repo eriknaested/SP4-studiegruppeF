@@ -12,8 +12,7 @@ public class SaveManager {
             usersData.add(u.toCSV());
         }
 
-        io.saveData(usersData, "data/users/users.csv", "name, username, password, email,birthYear, bio, imagePath, events");
+        io.saveData(usersData, "data/users/users.csv", "id;name;username;password;email;birthYear;bio;imagePath;eventIds\n");
 
-        System.out.println(("Brugere gemt i csv"));
     }
 }

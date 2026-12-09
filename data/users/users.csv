@@ -1,1 +1,10 @@
-id;name;username;password;email;birthYear;bio,imagePath,eventIds
+id;name;username;password;email;birthYear;bio;imagePath;eventIds
+
+10;Erik;erik;1234;erik@ph.dk;1960;;;
+15;ererk;erik5;123456;3rera@dakd.dk;1961;;;
+17;baba ganoush;skibidi;bouster;sba@dasd.dk;1906;;;
+14;dingo;dango;bamse;erl@skak.dk;1961;;;
+13;dsadasd;sddasdsas;adasdad;erijdsi@dasdas.dsada;1960;;;
+16;bobbi;brian;12345;edasd@dsadsd;1963;;;
+11;Brian;brian_nielsen13;kode;bri@an.dk;1943;;;
+12;bing;Bongo;1234;eri@ph.dk;1966;;;

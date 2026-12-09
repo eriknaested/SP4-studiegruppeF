@@ -1,16 +1,22 @@
 import javax.swing.*;
 import java.awt.*;
 
-public abstract class GUI {
+public abstract class GUI{
 
     protected final ScreenManager screens;
-    protected JPanel root = new JPanel(new BorderLayout());
+    protected JPanel root;
+    protected Dimension bigButtonSize = new Dimension(700, 250);
+    protected Dimension mediumButtonSize = new Dimension();
+    protected Dimension smallButtonSize = new Dimension();
+
+    protected UserService userService = new UserService();
 
     protected GUI(ScreenManager screens) {
         this.screens = screens;
     }
 
     public final JPanel build() {
+        root = new JPanel(new BorderLayout());
         buildContent();
         bindEvents();
 

@@ -20,6 +20,7 @@ public class ScreenManager {
         frame.setContentPane(screen.build());
         screen.onShow();
         frame.revalidate();
+        frame.repaint();
     }
 
 }

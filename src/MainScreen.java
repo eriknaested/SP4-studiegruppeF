@@ -13,6 +13,10 @@ public class MainScreen extends GUI {
 
 
         root.add(new JLabel("Main screen"), BorderLayout.NORTH);
-        root.add(makeButton("Log out", () -> screens.show("start")), BorderLayout.SOUTH);
+        root.add(makeButton("Log out", this::onLogOutClicked), BorderLayout.SOUTH);
+    }
+
+    public void onLogOutClicked() {
+        screens.show("start");
     }
 }
