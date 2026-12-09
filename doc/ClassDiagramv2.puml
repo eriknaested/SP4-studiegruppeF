@@ -81,18 +81,18 @@ class Profile{
 class Event{
  - int ID
  - Information information
- - ArrayList<Organizer> organizers
+ '- ArrayList<Organizer> organizers
  - ArrayList<User> participants
  - ArrayList<Comment> comments
 
-  + Event(int ID, Information information, Organizer organizer)
+  + Event(int ID, Information information)
   + boolean isFull()
   + void addComment(Comment c)
   + String toString()
   + int getID()
   + Information getInformation()
   + void setInformation(Information info)
-  + ArrayList<Organizer> getOrganizers()
+  '+ ArrayList<Organizer> getOrganizers()
   + ArrayList<User> getParticipants()
   + ArrayList<Comment> getComments()
 }
@@ -115,16 +115,6 @@ class Information{
   + LocalDateTime getStartTime()
   + LocalDateTime getEndTime()
   + int getMaxParticipants()
-}
-
-class Organizer{
- - int ID
- - String name
-
-  + Organizer(int ID, String name)
-  + String toString()
-  + int getID()
-  + String getName()
 }
 
 class Comment{
@@ -187,7 +177,6 @@ class DBManager{
  - String url
  - Connection connection
 
-  + DBManager(String url)
   + void connect()
   + void close()
   - void createTables()
@@ -204,9 +193,6 @@ class DBManager{
   + ArrayList<Event> loadEvents()
 
   'Deltagelse, arrangører og kommentarer
-  + void saveParticipant(int userID, int eventID)
-  + void deleteParticipant(int userID, int eventID)
-  + void saveOrganizer(Organizer o, int eventID)
   + void saveComment(Comment c, int eventID)
   + void deleteComment(int commentID)
 }
@@ -225,7 +211,7 @@ Service o-- FileIO: uses
 User *-- Profile: 1
 User "0..*" -- "0..*" Event : joins
 Event *-- Information: 1
-Event o-- Organizer: 1..*
+
 Event *-- Comment: 0..*
 User -- Comment
 
