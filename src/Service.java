@@ -1,5 +1,12 @@
+import db.DBManager;
+import model.Comment;
+import model.Event;
+import model.Information;
+import model.User;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Service {
 
@@ -17,14 +24,15 @@ public class Service {
         this.events = new ArrayList<>();
         this.currentUser = null;
 
-        this.dbManager = new DBManager("jdbc:sqlite:database.db");
+        this.dbManager = new DBManager();
 
         startSession();
     }
 
     // Starts the application session
     public void startSession() {
-        dbManager.connect();
+        dbManager.connect("jdbc:sqlite:events.db");
+        dbManager.seedIfEmpty("db/seed.sql");
         loadData();
     }
 
@@ -33,37 +41,34 @@ public class Service {
         dbManager.close();
     }
 
-    // Loads data from database
+    // Loads users from users.csv, events from the database
     private void loadData() {
-        users = dbManager.loadUsers();
-        events = dbManager.loadEvents();
+        events = dbManager.loadEvents(users);
     }
 
     // Registers a new user
-    public User registerUser(String username, String password,
+    public User registerUser(String name, String username, char[] password,
                              String email, int birthYear) {
 
         if (isUsernameTaken(username)) {
             return null;
         }
 
-        int newID = users.size() + 1;
-
-        User user = new User(newID, username, password, email, birthYear);
+        // id'et tælles op af User selv
+        User user = new User(name, username, password, email, birthYear, "", "", null);
 
         users.add(user);
-        dbManager.saveUser(user);
 
         return user;
     }
 
     // Logs in a user
-    public boolean login(String username, String password) {
+    public boolean login(String username, char[] password) {
 
         for (User user : users) {
 
             if (user.getUsername().equals(username)
-                    && user.checkPassword(password)) {
+                    && user.checkPassword(Arrays.toString(password))) {
 
                 currentUser = user;
                 return true;
@@ -84,14 +89,11 @@ public class Service {
     }
 
     // Updates a user's profile
-    public void updateProfile(User user, String displayName, String bio) {
+    public void updateProfile(User user, String bio, String imagePath) {
 
-        Profile profile = user.getProfile();
+        user.setBio(bio);
+        user.setImagePath(imagePath);
 
-        profile.setDisplayName(displayName);
-        profile.setBio(bio);
-
-        dbManager.updateUser(user);
     }
 
     // Returns all users
@@ -128,21 +130,59 @@ public class Service {
         return events;
     }
 
-    // Searches events by keyword
+    // Searches events by keyword (title, description and location)
     public ArrayList<Event> searchEvents(String keyword) {
 
         ArrayList<Event> results = new ArrayList<>();
+        String word = keyword.toLowerCase();
 
         for (Event event : events) {
+            Information info = event.getInformation();
 
-            if (event.getInformation().getTitle()
-                    .toLowerCase().contains(keyword.toLowerCase())) {
+            if (info.getTitle().toLowerCase().contains(word)
+                    || info.getDescription().toLowerCase().contains(word)
+                    || info.getLocation().toLowerCase().contains(word)) {
 
                 results.add(event);
             }
         }
 
         return results;
+    }
+
+    // Returns events in a category, e.g. "Hobby"
+    public ArrayList<Event> getEventsInCategory(String category) {
+
+        ArrayList<Event> results = new ArrayList<>();
+
+        for (Event event : events) {
+            if (event.getInformation().getCategories().contains(category)) {
+                results.add(event);
+            }
+        }
+
+        return results;
+    }
+
+    // Creates a new event. Returns null if the information is not valid.
+    public Event createEvent(Information info) {
+
+        if (info.getEndTime().isBefore(info.getStartTime())
+                || info.getEndTime().equals(info.getStartTime())
+                || info.getMaxParticipants() < 1) {
+            return null;
+        }
+
+        int newID = dbManager.saveEvent(info);
+
+        if (newID == -1) {
+            return null;
+        }
+
+        Event event = new Event(newID, info);
+        events.add(event);
+
+        return event;
     }
 
     // Joins an event
@@ -152,12 +192,12 @@ public class Service {
             return false;
         }
 
-        if (user.getEvents().contains(event)) {
+        if (event.getParticipants().contains(user)) {
             return false;
         }
 
         user.joinEvent(event);
-        dbManager.saveParticipant(user.getID(), event.getID());
+        dbManager.saveParticipant(user.getId(), event.getID());
 
         return true;
     }
@@ -167,22 +207,51 @@ public class Service {
 
         if (user != null && event != null) {
             user.leaveEvent(event);
-            dbManager.deleteParticipant(user.getID(), event.getID());
+            dbManager.deleteParticipant(user.getId(), event.getID());
         }
     }
 
-    // Returns events for a specific user
+    // Returns events for a specific user ("Mine events")
     public ArrayList<Event> getEventsForUser(User user) {
 
         ArrayList<Event> result = new ArrayList<>();
 
         for (Event event : events) {
-            if (user.getEvents().contains(event)) {
+            if (event.getParticipants().contains(user)) {
                 result.add(event);
             }
         }
 
         return result;
+    }
+
+    // Adds a comment to an event
+    public Comment addComment(User user, Event event, String text) {
+
+        if (user == null || event == null || text == null || text.trim().isEmpty()) {
+            return null;
+        }
+
+        LocalDateTime now = LocalDateTime.now();
+        int commentID = dbManager.saveComment(new Comment(0, text, user, now), event.getID());
+
+        if (commentID == -1) {
+            return null;
+        }
+
+        Comment comment = new Comment(commentID, text, user, now);
+        event.addComment(comment);
+
+        return comment;
+    }
+
+    // Deletes a comment
+    public void deleteComment(Event event, Comment comment) {
+
+        if (currentUser != null && comment.getAuthor().getId() == currentUser.getId()) {
+            dbManager.deleteComment(comment.getID());
+            event.getComments().remove(comment);
+        }
     }
 
     // Exports events to a file
