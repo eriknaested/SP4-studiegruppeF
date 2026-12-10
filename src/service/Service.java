@@ -9,15 +9,11 @@ import utility.LoadManager;
 import utility.SaveManager;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class Service {
 
-    private String name;
     private HashMap<String, User> users;
     private User currentUser;
     private ArrayList<Event> events;
@@ -25,15 +21,16 @@ public class Service {
     private DBManager dbManager;
     private LoadManager loadManager;
     private SaveManager saveManager;
+    private Event selectedEvent;
+
+
 
     // Constructor
-    public Service(String name) {
-        this.name = name;
-        this.users = new HashMap<>();
+    public Service() {
         this.events = new ArrayList<>();
         this.currentUser = null;
 
-//        this.dbManager = new DBManager("jdbc:sqlite:database.db");
+        this.dbManager = new DBManager();
         this.loadManager = new LoadManager();
         this.saveManager = new SaveManager();
 
@@ -48,18 +45,22 @@ public class Service {
 
     // Ends the application session
     public void endSession() {
-//        dbManager.close();
+        dbManager.close();
     }
 
     // Loads data from database
     private void loadData() {
         users = loadManager.loadUsers();
-//        events = dbManager.loadEvents();
+        events = dbManager.loadEvents(users.values());
     }
 
     // Returns the currently logged-in user
     public User getCurrentUser() {
         return currentUser;
+    }
+
+    public void setCurrentUser(User currentUser) {
+        this.currentUser = currentUser;
     }
 
     // Updates a user's profile
@@ -189,5 +190,35 @@ public class Service {
 
         FileIO fileIO = new FileIO();
         fileIO.saveData(data, path, "Events");
+    }
+
+    public boolean userLogin(String username, char[] password) {
+        User savedUser = users.get(username);
+
+        if (savedUser == null || !Arrays.equals(savedUser.getPassword(), password)) {
+            return false;
+        }
+
+        setCurrentUser(savedUser);
+        return true;
+    }
+
+    public boolean userRegister(String name, String username, char[] password, String email, int birthYear) {
+        if (users.containsKey(username)) {
+            return false; //Returnerer false, hvis username eksisterer
+        } else {
+            User user = new User(name, username, password, email, birthYear, null, null, null);
+            users.put(username, user);
+            saveManager.saveUsers(users);
+            return true;
+        }
+    }
+
+    public void setSelectedEvent(Event selectedEvent) {
+        this.selectedEvent = selectedEvent;
+    }
+
+    public Event getSelectedEvent() {
+        return selectedEvent;
     }
 }

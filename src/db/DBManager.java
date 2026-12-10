@@ -14,6 +14,7 @@ import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collection;
 
 
 public class DBManager {
@@ -49,7 +50,7 @@ public class DBManager {
     }
 
     // Henter alle events med kategorier, deltagere og kommentarer
-    public ArrayList<Event> loadEvents(ArrayList<User> users) {
+    public ArrayList<Event> loadEvents(Collection<User> users) {
         ArrayList<Event> data = new ArrayList<>();
         String sql = "SELECT id, title, description, location, start_time, end_time, max_participants "
                 + "FROM events ORDER BY start_time";
@@ -138,7 +139,7 @@ public class DBManager {
         rs.close();
     }
 
-    private void loadParticipants(Event e, ArrayList<User> users) throws SQLException {
+    private void loadParticipants(Event e, Collection<User> users) throws SQLException {
         String sql = "SELECT user_id FROM event_participants WHERE event_id = ? ORDER BY joined_at";
         PreparedStatement ps = conn.prepareStatement(sql);
         ps.setInt(1, e.getID());
@@ -153,7 +154,7 @@ public class DBManager {
         rs.close();
     }
 
-    private void loadComments(Event e, ArrayList<User> users) throws SQLException {
+    private void loadComments(Event e, Collection<User> users) throws SQLException {
         String sql = "SELECT id, user_id, text, created_at FROM comments "
                 + "WHERE event_id = ? ORDER BY created_at, id";
         PreparedStatement ps = conn.prepareStatement(sql);
@@ -171,7 +172,7 @@ public class DBManager {
     }
 
     // Finder brugeren med et bestemt id i listen (null, hvis den ikke findes)
-    private User findUser(ArrayList<User> users, int id) {
+    private User findUser(Collection<User> users, int id) {
         for (User u : users) {
             if (u.getId() == id) {
                 return u;

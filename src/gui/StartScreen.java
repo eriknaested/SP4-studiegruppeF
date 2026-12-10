@@ -1,5 +1,6 @@
 package gui;
 
+import service.Service;
 import utility.ScreenManager;
 
 import javax.swing.*;
@@ -7,8 +8,8 @@ import java.awt.*;
 
 public class StartScreen extends GUI {
 
-    public StartScreen (ScreenManager screens) {
-        super(screens);
+    public StartScreen (ScreenManager screens, Service service) {
+        super(screens, service);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package model;
 
 import java.net.IDN;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class Event {
@@ -9,6 +10,7 @@ public class Event {
     //private String organizer;
     private ArrayList<User> participants;
     private ArrayList<Comment> comments;
+    private static final DateTimeFormatter LIST_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     public Event(int ID, Information information /*, String organizer*/) {
 
@@ -21,6 +23,7 @@ public class Event {
 //        }
         this.ID = ID;
         this.information = information;
+        this.participants = new ArrayList<>();
         //this.organizer = organizer;
     }
 
@@ -74,5 +77,20 @@ public class Event {
     @Override
     public String toString() {
         return information.toString();
+    }
+
+    private String fit(String s, int width) {
+        if (s == null) s = "";
+        if (s.length() > width) {
+            return s.substring(0, width - 1) + "…";
+        }
+        return String.format("%-" + width + "s", s);
+    }
+
+    public String toListString() {
+//        return information.getTitle();
+        return fit(information.getTitle(),25)
+                + " | " + fit(information.getLocation(), 35)
+                + " | " + information.getStartTime().format(LIST_FORMAT);
     }
 }

@@ -1,5 +1,6 @@
 package gui;
 
+import service.Service;
 import utility.ScreenManager;
 
 import javax.swing.*;
@@ -14,8 +15,8 @@ public class RegisterUserScreen extends GUI{
     JTextField emailField;
     JComboBox<Integer> birthYearBox;
 
-    public RegisterUserScreen(ScreenManager screens) {
-        super(screens);
+    public RegisterUserScreen(ScreenManager screens, Service service) {
+        super(screens, service);
     }
 
     @Override
@@ -90,12 +91,12 @@ public class RegisterUserScreen extends GUI{
         String email = emailField.getText().trim();
         int birthYear = birthYearBox.getItemAt(birthYearBox.getSelectedIndex());
 
-        boolean registerSuccess = userService.userRegister(name, username, password, email, birthYear);
+        boolean registerSuccess = service.userRegister(name, username, password, email, birthYear);
 
         try {
             if (registerSuccess) {
                 JOptionPane.showMessageDialog(root, "Registrering lykkedes!");
-                screens.show("main");
+                screens.show("start");
             } else {
                 JOptionPane.showMessageDialog(root, "Brugernavn eksisterer allerede");
             }

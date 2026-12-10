@@ -1,10 +1,12 @@
 package gui;
 
-import service.UserService;
+import model.Event;
+import service.Service;
 import utility.ScreenManager;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public abstract class GUI{
 
@@ -14,24 +16,24 @@ public abstract class GUI{
     protected Dimension mediumButtonSize = new Dimension();
     protected Dimension smallButtonSize = new Dimension();
 
-    protected UserService userService = new UserService();
+    protected Service service;
+    ArrayList<Event> events;
 
-    protected GUI(ScreenManager screens) {
+    protected GUI(ScreenManager screens, Service service) {
+        this.service = service;
         this.screens = screens;
-
+        events = service.getEvents();
     }
 
     public final JPanel build() {
         root = new JPanel(new BorderLayout());
         JPanel header = makeHeader("PensionistHub");
         buildContent();
-        bindEvents();
 
         return root;
     }
 
     protected abstract void buildContent();
-    protected void bindEvents() {}           // default: do nothing
     public void onShow() {}               // called when screen becomes visible
 
     // Shared helpers that gui.StartScreen, gui.MainScreen, etc. can reuse
@@ -97,7 +99,8 @@ public abstract class GUI{
         return comboBox;
     }
 
-    public void onLogOutClicked() {
+    protected void onLogOutClicked() {
+        service.setCurrentUser(null);
         screens.show("start");
     }
 
