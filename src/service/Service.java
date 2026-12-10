@@ -1,11 +1,14 @@
 package service;
 
+import db.DBManager;
+import model.Comment;
 import model.Event;
 import model.User;
 import utility.FileIO;
 import utility.LoadManager;
 import utility.SaveManager;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -19,7 +22,7 @@ public class Service {
     private User currentUser;
     private ArrayList<Event> events;
 
-//    private DBManager dbManager;
+    private DBManager dbManager;
     private LoadManager loadManager;
     private SaveManager saveManager;
 
@@ -39,7 +42,7 @@ public class Service {
 
     // Starts the application session
     public void startSession() {
-//        dbManager.connect();
+        dbManager.connect("jdbc:sqlite:C:\\Users\\erikn\\Downloads\\events (1).db");
         loadData();
     }
 
@@ -71,18 +74,6 @@ public class Service {
     // Returns all users
     public HashMap<String, User> getUsers() {
         return users;
-    }
-
-    // Checks whether a username already exists
-    private boolean isUsernameTaken(String username) {
-
-        for (User user : users.values()) {
-            if (user.getUsername().equalsIgnoreCase(username)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     // Finds an event by ID
@@ -139,7 +130,7 @@ public class Service {
         }
 
         user.joinEvent(event);
-//        dbManager.saveParticipant(user.getId(), event.getID());
+        dbManager.saveParticipant(user.getId(), event.getID());
 
         return true;
     }
@@ -149,7 +140,7 @@ public class Service {
 
         if (user != null && event != null) {
             user.leaveEvent(event);
-//            dbManager.deleteParticipant(user.getID(), event.getID());
+            dbManager.deleteParticipant(user.getId(), event.getID());
         }
     }
 
@@ -165,6 +156,26 @@ public class Service {
             }
         }
         return result;
+    }
+
+    // Adds a comment to an event
+    public Comment addComment(User user, Event event, String text) {
+
+        if (user == null || event == null || text == null || text.trim().isEmpty()) {
+            return null;
+        }
+
+        LocalDateTime now = LocalDateTime.now();
+        int commentID = dbManager.saveComment(new Comment(0, text, user, now), event.getID());
+
+        if (commentID == -1) {
+            return null;
+        }
+
+        Comment comment = new Comment(commentID, text, user, now);
+        event.addComment(comment);
+
+        return comment;
     }
 
     // Exports events to a file

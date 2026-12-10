@@ -58,4 +58,8 @@ public class Information {
     public ArrayList<String> getCategories() {
         return categories;
     }
+
+    public void addCategory(String name) {
+        categories.add(name);
+    }
 }
