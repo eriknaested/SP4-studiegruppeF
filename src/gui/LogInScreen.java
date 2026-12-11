@@ -1,5 +1,6 @@
 package gui;
 
+import service.Service;
 import utility.ScreenManager;
 
 import javax.swing.*;
@@ -11,13 +12,12 @@ public class LogInScreen extends GUI{
     JTextField usernameField;
     JPasswordField passwordField;
 
-    public LogInScreen(ScreenManager screens) {
-        super(screens);
+    public LogInScreen(ScreenManager screens, Service service) {
+        super(screens, service);
     }
 
     @Override
     protected void buildContent() {
-        JPanel header = makeHeader("Pensionist");
 
         JPanel centerPanel = makePanel();
         centerPanel.setLayout(new FlowLayout());
@@ -64,7 +64,7 @@ public class LogInScreen extends GUI{
         String username = usernameField.getText().trim();
         char[] password = passwordField.getPassword();
 
-        boolean loginSuccess = userService.userLogin(username, password);
+        boolean loginSuccess = service.userLogin(username, password);
         Arrays.fill(password, '\0'); //password ryddes efter brug
 
         if (loginSuccess) {

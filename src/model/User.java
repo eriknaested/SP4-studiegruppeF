@@ -68,8 +68,20 @@ public class User {
         return password.clone();
     }
 
+    public int getBirthYear() {
+        return birthYear;
+    }
+
+    public void setBirthYear(int birthYear) {
+        this.birthYear = birthYear;
+    }
+
     public int getAge() {
         return LocalDate.now().getYear() - birthYear;
+    }
+
+    public void setAge(int age) {
+        birthYear = LocalDate.now().getYear() - birthYear;
     }
 
     @Override
@@ -91,6 +103,10 @@ public class User {
 
     public String getBio() {
         return bio;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public void setBio(String bio) {
@@ -143,4 +159,9 @@ public class User {
     public void leaveEvent(Event event) {
         event.getParticipants().remove(this);
     }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
 }

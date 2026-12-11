@@ -1,37 +1,40 @@
 package gui;
 
-import service.UserService;
+import model.Event;
+import service.Service;
 import utility.ScreenManager;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public abstract class GUI{
 
+    private String title = "PensionistHub";
     protected final ScreenManager screens;
     protected JPanel root;
     protected Dimension bigButtonSize = new Dimension(700, 250);
     protected Dimension mediumButtonSize = new Dimension();
     protected Dimension smallButtonSize = new Dimension();
 
-    protected UserService userService = new UserService();
+    protected Service service;
+    ArrayList<Event> allEvents;
 
-    protected GUI(ScreenManager screens) {
+    protected GUI(ScreenManager screens, Service service) {
+        this.service = service;
         this.screens = screens;
-
+        allEvents = service.getEvents();
     }
 
     public final JPanel build() {
         root = new JPanel(new BorderLayout());
-        JPanel header = makeHeader("PensionistHub");
+        makeHeader(title);
         buildContent();
-        bindEvents();
 
         return root;
     }
 
     protected abstract void buildContent();
-    protected void bindEvents() {}           // default: do nothing
     public void onShow() {}               // called when screen becomes visible
 
     // Shared helpers that gui.StartScreen, gui.MainScreen, etc. can reuse
@@ -78,7 +81,7 @@ public abstract class GUI{
         return passwordField;
     }
 
-    protected JPanel makeHeader(String text) {
+    protected void makeHeader(String text) {
         JPanel headerPanel = makePanel();
         root.add(headerPanel, BorderLayout.NORTH);
 
@@ -87,8 +90,6 @@ public abstract class GUI{
         headerLabel.setFont(Theme.TITLE);
         headerLabel.setForeground(Theme.FONT_COLOR);
         headerPanel.add(headerLabel, BorderLayout.CENTER);
-
-        return headerPanel;
     }
 
     protected JComboBox<Integer> makeComboBox () {
@@ -97,8 +98,15 @@ public abstract class GUI{
         return comboBox;
     }
 
-    public void onLogOutClicked() {
+    protected void onLogOutClicked() {
+        service.setCurrentUser(null);
         screens.show("start");
+    }
+
+    protected void setSmallFont(Container container) {
+        for (Component c : container.getComponents()) {
+            c.setFont(c.getFont().deriveFont(18f));
+        }
     }
 
 }

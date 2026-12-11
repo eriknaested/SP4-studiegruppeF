@@ -31,6 +31,7 @@ public class Information {
         return title + " - " + description + " - " + location + " - " + startTime + " - " + endTime + " - max deltagere: " + maxParticipants;
     }
 
+
     public String getTitle() {
         return title;
     }

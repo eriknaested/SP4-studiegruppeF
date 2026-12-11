@@ -1,5 +1,6 @@
 package gui;
 
+import service.Service;
 import utility.ScreenManager;
 
 import javax.swing.*;
@@ -7,8 +8,8 @@ import java.awt.*;
 
 public class MainScreen extends GUI {
 
-    public MainScreen(ScreenManager screens) {
-        super(screens);
+    public MainScreen(ScreenManager screens, Service service) {
+        super(screens, service);
     }
 
     @Override
@@ -36,6 +37,8 @@ public class MainScreen extends GUI {
     }
 
     public void onViewProfileClicked() {
+
+        service.setViewedUser(service.getCurrentUser());
         screens.show("view user");
     }
 }
