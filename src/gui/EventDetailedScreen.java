@@ -179,12 +179,6 @@ public class EventDetailedScreen extends GUI{
         participantsPanel.repaint();
     }
 
-    private void setSmallFont(Container container) {
-        for (Component c : container.getComponents()) {
-            c.setFont(c.getFont().deriveFont(18f));
-        }
-    }
-
     private JPanel createInfoTextPanel() {
         Dimension space = new Dimension(10, 5);
 
@@ -195,7 +189,7 @@ public class EventDetailedScreen extends GUI{
         infoTextPanel.add(makeLabel("Tidspunkt: " + eventInfo.getStartTime().format(LIST_FORMAT)
                 + " - " + eventInfo.getEndTime().format(LIST_FORMAT_END_TIME)));
         infoTextPanel.add(Box.createRigidArea(space));
-        infoTextPanel.add(makeLabel(eventInfo.getLocation()));
+        infoTextPanel.add(makeLabel("Lokation: " + eventInfo.getLocation()));
         infoTextPanel.add(Box.createRigidArea(space));
 
         descriptionTextArea = new JTextArea(eventInfo.getDescription());
@@ -205,9 +199,8 @@ public class EventDetailedScreen extends GUI{
         descriptionTextArea.setOpaque(false);
         infoTextPanel.add((descriptionTextArea));
         descriptionTextArea.setMaximumSize(new Dimension(Integer.MAX_VALUE, 200));
-        EmptyBorder border = new EmptyBorder(5, 10, 5, 0);
+        EmptyBorder border = new EmptyBorder(5, 0, 5, 0);
         descriptionTextArea.setBorder(border);
-
 
         infoTextPanel.add(Box.createRigidArea(space));
 
@@ -276,6 +269,7 @@ public class EventDetailedScreen extends GUI{
         } else {
             event.getParticipants().add(service.getCurrentUser());
         }
+
         updateJoinLeaveButton();
     }
 

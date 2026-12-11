@@ -59,7 +59,7 @@ public class EventScreen extends GUI {
         root.add(centerPanel);
         root.add(makeButton("Log out", this::onLogOutClicked), BorderLayout.SOUTH);
 
-        model.addAll(events);
+        model.addAll(allEvents);
 
         root.add(makeButton("Gå tilbage", () -> screens.show("main")), BorderLayout.SOUTH);
 

@@ -16,6 +16,7 @@ public class Service {
 
     private HashMap<String, User> users;
     private User currentUser;
+    private User viewedUser;
     private ArrayList<Event> events;
 
     private DBManager dbManager;
@@ -23,12 +24,11 @@ public class Service {
     private SaveManager saveManager;
     private Event selectedEvent;
 
-
-
     // Constructor
     public Service() {
         this.events = new ArrayList<>();
         this.currentUser = null;
+        this.viewedUser = null;
 
         this.dbManager = new DBManager();
         this.loadManager = new LoadManager();
@@ -147,15 +147,18 @@ public class Service {
 
     // Returns events for a specific user
     public ArrayList<Event> getEventsForUser(User user) {
-        Set<Integer> userEventIds = Arrays.stream(user.getEventIds()).boxed().collect(Collectors.toSet());
-
         ArrayList<Event> result = new ArrayList<>();
 
         for (Event event : events) {
-            if (userEventIds.contains(event.getID())) {
-                result.add(event);
+            for (User participant : event.getParticipants()) {
+                if (participant.getId() == user.getId()) {
+                    result.add(event);
+                    break;
+                }
             }
         }
+
+
         return result;
     }
 
@@ -200,6 +203,7 @@ public class Service {
         }
 
         setCurrentUser(savedUser);
+
         return true;
     }
 
@@ -220,5 +224,13 @@ public class Service {
 
     public Event getSelectedEvent() {
         return selectedEvent;
+    }
+
+    public User getViewedUser() {
+        return viewedUser;
+    }
+
+    public void setViewedUser(User viewedUser) {
+        this.viewedUser = viewedUser;
     }
 }

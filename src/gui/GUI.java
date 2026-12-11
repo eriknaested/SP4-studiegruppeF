@@ -10,6 +10,7 @@ import java.util.ArrayList;
 
 public abstract class GUI{
 
+    private String title = "PensionistHub";
     protected final ScreenManager screens;
     protected JPanel root;
     protected Dimension bigButtonSize = new Dimension(700, 250);
@@ -17,17 +18,17 @@ public abstract class GUI{
     protected Dimension smallButtonSize = new Dimension();
 
     protected Service service;
-    ArrayList<Event> events;
+    ArrayList<Event> allEvents;
 
     protected GUI(ScreenManager screens, Service service) {
         this.service = service;
         this.screens = screens;
-        events = service.getEvents();
+        allEvents = service.getEvents();
     }
 
     public final JPanel build() {
         root = new JPanel(new BorderLayout());
-        makeHeader("PensionistHub");
+        makeHeader(title);
         buildContent();
 
         return root;
@@ -100,6 +101,12 @@ public abstract class GUI{
     protected void onLogOutClicked() {
         service.setCurrentUser(null);
         screens.show("start");
+    }
+
+    protected void setSmallFont(Container container) {
+        for (Component c : container.getComponents()) {
+            c.setFont(c.getFont().deriveFont(18f));
+        }
     }
 
 }

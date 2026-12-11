@@ -23,8 +23,10 @@ public class ScreenManager {
 
     public void show(String name) {
         GUI screen = screens.get(name);
+
         frame.setContentPane(screen.build());
         screen.onShow();
+
         frame.revalidate();
         frame.repaint();
     }
@@ -35,7 +37,8 @@ public class ScreenManager {
         register("log in", new LogInScreen(this, service));
         register("register", new RegisterUserScreen(this, service));
         register("view events", new EventScreen(this, service));
-        register("view user", new EditUserScreen(this, service));
+        register("edit user", new EditUserScreen(this, service));
         register("event details", new EventDetailedScreen(this, service));
+
     }
 }
