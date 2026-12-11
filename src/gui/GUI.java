@@ -27,7 +27,7 @@ public abstract class GUI{
 
     public final JPanel build() {
         root = new JPanel(new BorderLayout());
-        JPanel header = makeHeader("PensionistHub");
+        makeHeader("PensionistHub");
         buildContent();
 
         return root;
@@ -80,7 +80,7 @@ public abstract class GUI{
         return passwordField;
     }
 
-    protected JPanel makeHeader(String text) {
+    protected void makeHeader(String text) {
         JPanel headerPanel = makePanel();
         root.add(headerPanel, BorderLayout.NORTH);
 
@@ -89,8 +89,6 @@ public abstract class GUI{
         headerLabel.setFont(Theme.TITLE);
         headerLabel.setForeground(Theme.FONT_COLOR);
         headerPanel.add(headerLabel, BorderLayout.CENTER);
-
-        return headerPanel;
     }
 
     protected JComboBox<Integer> makeComboBox () {

@@ -9,7 +9,7 @@ public class Event {
     private Information information;
     //private String organizer;
     private ArrayList<User> participants;
-    private ArrayList<Comment> comments;
+    private ArrayList<Comment> comments = new ArrayList<>();
     private static final DateTimeFormatter LIST_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     public Event(int ID, Information information /*, String organizer*/) {

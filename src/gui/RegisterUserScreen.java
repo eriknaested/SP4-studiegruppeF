@@ -21,7 +21,6 @@ public class RegisterUserScreen extends GUI{
 
     @Override
     protected void buildContent() {
-        JPanel header = makeHeader("PensionistHub");
 
         JPanel center = makePanel();
 

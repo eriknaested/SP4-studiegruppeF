@@ -18,7 +18,6 @@ public class LogInScreen extends GUI{
 
     @Override
     protected void buildContent() {
-        JPanel header = makeHeader("Pensionist");
 
         JPanel centerPanel = makePanel();
         centerPanel.setLayout(new FlowLayout());
