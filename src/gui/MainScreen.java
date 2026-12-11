@@ -39,6 +39,6 @@ public class MainScreen extends GUI {
     public void onViewProfileClicked() {
 
         service.setViewedUser(service.getCurrentUser());
-        screens.show("edit user");
+        screens.show("view user");
     }
 }

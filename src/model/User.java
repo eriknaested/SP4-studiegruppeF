@@ -68,6 +68,14 @@ public class User {
         return password.clone();
     }
 
+    public int getBirthYear() {
+        return birthYear;
+    }
+
+    public void setBirthYear(int birthYear) {
+        this.birthYear = birthYear;
+    }
+
     public int getAge() {
         return LocalDate.now().getYear() - birthYear;
     }

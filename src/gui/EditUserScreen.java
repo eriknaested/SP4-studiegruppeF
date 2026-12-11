@@ -9,6 +9,7 @@ import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.time.Year;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
@@ -47,9 +48,6 @@ public class EditUserScreen extends GUI {
     private JPanel createInfoPanel() {
         infoPanel = makePanel();
         infoPanel.setLayout(new BorderLayout(10, 0));
-
-        infoPanel.add(createInfoTextPanel());
-
 
         JPanel container = makePanel();
         container.setLayout(new BoxLayout(container, BoxLayout.PAGE_AXIS));
@@ -90,13 +88,15 @@ public class EditUserScreen extends GUI {
 
         JLabel usernameLabel = makeLabel("Brugernavn: " + viewedUser.getUsername());
         JLabel emailLabel = makeLabel("E-mail: " + viewedUser.getEmail());
-        JLabel ageLabel = makeLabel("Alder: " + viewedUser.getAge());
+        JLabel birthYearLabel = makeLabel("Fødselsår: " + viewedUser.getBirthYear() + " (" + viewedUser.getAge() + ")");
+        JLabel bioLabel = makeLabel("Bio: ");
 
-        JTextArea bioTextArea = new JTextArea("Bio: " + viewedUser.getBio());
+        JTextArea bioTextArea = new JTextArea(viewedUser.getBio());
         bioTextArea.setLineWrap(true);
         bioTextArea.setWrapStyleWord(true);
         bioTextArea.setEditable(false);
-        bioTextArea.setOpaque(false);
+        bioTextArea.setOpaque(true);
+        bioTextArea.setBackground(Theme.BACKGROUND_TINT);
         bioTextArea.setMaximumSize(new Dimension(Integer.MAX_VALUE, 200));
         bioTextArea.setBorder(new EmptyBorder(5, 0, 5, 0));
         bioTextArea.setFont(new Font("Arial", Font.PLAIN, 18));
@@ -107,8 +107,9 @@ public class EditUserScreen extends GUI {
         editableInfoTextPanel.add(Box.createRigidArea(space));
         editableInfoTextPanel.add(emailLabel);
         editableInfoTextPanel.add(Box.createRigidArea(space));
-        editableInfoTextPanel.add(ageLabel);
+        editableInfoTextPanel.add(birthYearLabel);
         editableInfoTextPanel.add(Box.createRigidArea(new Dimension(10, 20)));
+        editableInfoTextPanel.add(bioLabel);
         editableInfoTextPanel.add(bioTextArea);
 
         return editableInfoTextPanel;
@@ -139,8 +140,9 @@ public class EditUserScreen extends GUI {
 
     private void createEditButtons() {
         JButton editButton = makeButton("Rediger profil", this::onEditClicked);
+        editButton.setAlignmentX(Component.LEFT_ALIGNMENT);
         editableInfoTextPanel.add(Box.createRigidArea(new Dimension(10, 20)));
-        editButton.add(editButton);
+        editableInfoTextPanel.add(editButton);
     }
 
     private void updateEvents() {
@@ -167,15 +169,21 @@ public class EditUserScreen extends GUI {
     private void onEditClicked() {
         JTextField usernameField = new JTextField(viewedUser.getUsername());
         JTextField emailField = new JTextField(viewedUser.getEmail());
-        JTextField ageField = new JTextField(String.valueOf(viewedUser.getAge()));
         JTextArea bioField = new JTextArea(viewedUser.getBio(), 4, 20);
         bioField.setLineWrap(true);
         bioField.setWrapStyleWord(true);
 
+        JComboBox<Integer> birthYearBox = makeComboBox();
+        int currentYear = Year.now().getValue();
+        for (int year = currentYear - 60; year >= currentYear - 120; year--) {
+            birthYearBox.addItem(year);
+        }
+        birthYearBox.setSelectedItem(viewedUser.getBirthYear());
+
         Object[] fields = {
                 "Brugernavn:", usernameField,
                 "E-mail:", emailField,
-                "Alder:", ageField,
+                "Fødselsår:", birthYearBox,
                 "Bio:", new JScrollPane(bioField)
         };
 
@@ -186,18 +194,16 @@ public class EditUserScreen extends GUI {
             return;
         }
 
-        try {
-            int age = Integer.parseInt(ageField.getText().trim());
-            viewedUser.setUsername(usernameField.getText().trim());
-            viewedUser.setEmail(emailField.getText().trim());
-            viewedUser.setAge(age);
-            viewedUser.setBio(bioField.getText().trim());
-        }
+        viewedUser.setUsername(usernameField.getText().trim());
+        viewedUser.setEmail(emailField.getText().trim());
+        viewedUser.setBirthYear((Integer) birthYearBox.getSelectedItem());
+        viewedUser.setBio(bioField.getText().trim());
+
+        screens.show("view user");
     }
 
     @Override
     public void onShow() {
         super.onShow();
-        updateEvents();
     }
 }
