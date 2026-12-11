@@ -50,15 +50,16 @@ public class EditUserScreen extends GUI {
 
         infoPanel.add(createInfoTextPanel());
 
-        if (isCurrentUser) {
-            createEditButtons();
-        }
 
         JPanel container = makePanel();
         container.setLayout(new BoxLayout(container, BoxLayout.PAGE_AXIS));
         container.add(createInfoTextPanel(), Component.LEFT_ALIGNMENT);
         container.add(createEditableInfoTextPanel(), Component.LEFT_ALIGNMENT);
         container.setPreferredSize(new Dimension(700, 500));
+
+        if (isCurrentUser) {
+            createEditButtons();
+        }
 
         infoPanel.add(createEventsPanel(), BorderLayout.EAST);
         infoPanel.add(container, BorderLayout.CENTER);
@@ -137,9 +138,9 @@ public class EditUserScreen extends GUI {
     }
 
     private void createEditButtons() {
-        for (Component component : infoPanel.getComponents()) {
-
-        }
+        JButton editButton = makeButton("Rediger profil", this::onEditClicked);
+        editableInfoTextPanel.add(Box.createRigidArea(new Dimension(10, 20)));
+        editButton.add(editButton);
     }
 
     private void updateEvents() {
@@ -161,6 +162,37 @@ public class EditUserScreen extends GUI {
         setSmallFont(eventsPanel);
         eventsPanel.revalidate();
         eventsPanel.repaint();
+    }
+
+    private void onEditClicked() {
+        JTextField usernameField = new JTextField(viewedUser.getUsername());
+        JTextField emailField = new JTextField(viewedUser.getEmail());
+        JTextField ageField = new JTextField(String.valueOf(viewedUser.getAge()));
+        JTextArea bioField = new JTextArea(viewedUser.getBio(), 4, 20);
+        bioField.setLineWrap(true);
+        bioField.setWrapStyleWord(true);
+
+        Object[] fields = {
+                "Brugernavn:", usernameField,
+                "E-mail:", emailField,
+                "Alder:", ageField,
+                "Bio:", new JScrollPane(bioField)
+        };
+
+        int result = JOptionPane.showConfirmDialog(root, fields, "Rediger profil",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+        if (result != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        try {
+            int age = Integer.parseInt(ageField.getText().trim());
+            viewedUser.setUsername(usernameField.getText().trim());
+            viewedUser.setEmail(emailField.getText().trim());
+            viewedUser.setAge(age);
+            viewedUser.setBio(bioField.getText().trim());
+        }
     }
 
     @Override

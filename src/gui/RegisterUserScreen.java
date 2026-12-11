@@ -80,6 +80,56 @@ public class RegisterUserScreen extends GUI{
         birthYearBox.setAlignmentX(Component.LEFT_ALIGNMENT);
         birthYearLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(birthYearLabel, Component.LEFT_ALIGNMENT);
+        panel.add(birthYearBox, Component.LEFT_ALIGNMENT);birthYearBox = makeComboBox();
+        JLabel birthYearLabel = makeLabel("Fødselsår");
+        int currentYear = Year.now().getValue();
+        int minimumAge = currentYear - 60;
+        for (int year = minimumAge; year >= currentYear - 120; year--) {
+            birthYearBox.addItem(year);
+        }
+        birthYearBox.setAlignmentX(Component.LEFT_ALIGNMENT);
+        birthYearLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        panel.add(birthYearLabel, Component.LEFT_ALIGNMENT);
+        panel.add(birthYearBox, Component.LEFT_ALIGNMENT);birthYearBox = makeComboBox();
+        JLabel birthYearLabel = makeLabel("Fødselsår");
+        int currentYear = Year.now().getValue();
+        int minimumAge = currentYear - 60;
+        for (int year = minimumAge; year >= currentYear - 120; year--) {
+            birthYearBox.addItem(year);
+        }
+        birthYearBox.setAlignmentX(Component.LEFT_ALIGNMENT);
+        birthYearLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        panel.add(birthYearLabel, Component.LEFT_ALIGNMENT);
+        panel.add(birthYearBox, Component.LEFT_ALIGNMENT);birthYearBox = makeComboBox();
+        JLabel birthYearLabel = makeLabel("Fødselsår");
+        int currentYear = Year.now().getValue();
+        int minimumAge = currentYear - 60;
+        for (int year = minimumAge; year >= currentYear - 120; year--) {
+            birthYearBox.addItem(year);
+        }
+        birthYearBox.setAlignmentX(Component.LEFT_ALIGNMENT);
+        birthYearLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        panel.add(birthYearLabel, Component.LEFT_ALIGNMENT);
+        panel.add(birthYearBox, Component.LEFT_ALIGNMENT);birthYearBox = makeComboBox();
+        JLabel birthYearLabel = makeLabel("Fødselsår");
+        int currentYear = Year.now().getValue();
+        int minimumAge = currentYear - 60;
+        for (int year = minimumAge; year >= currentYear - 120; year--) {
+            birthYearBox.addItem(year);
+        }
+        birthYearBox.setAlignmentX(Component.LEFT_ALIGNMENT);
+        birthYearLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        panel.add(birthYearLabel, Component.LEFT_ALIGNMENT);
+        panel.add(birthYearBox, Component.LEFT_ALIGNMENT);birthYearBox = makeComboBox();
+        JLabel birthYearLabel = makeLabel("Fødselsår");
+        int currentYear = Year.now().getValue();
+        int minimumAge = currentYear - 60;
+        for (int year = minimumAge; year >= currentYear - 120; year--) {
+            birthYearBox.addItem(year);
+        }
+        birthYearBox.setAlignmentX(Component.LEFT_ALIGNMENT);
+        birthYearLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        panel.add(birthYearLabel, Component.LEFT_ALIGNMENT);
         panel.add(birthYearBox, Component.LEFT_ALIGNMENT);
     }
 

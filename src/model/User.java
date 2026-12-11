@@ -72,6 +72,10 @@ public class User {
         return LocalDate.now().getYear() - birthYear;
     }
 
+    public void setAge(int age) {
+        birthYear = LocalDate.now().getYear() - birthYear;
+    }
+
     @Override
     public String toString() {
         return username + " (" + getAge() + ")";
@@ -147,4 +151,9 @@ public class User {
     public void leaveEvent(Event event) {
         event.getParticipants().remove(this);
     }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
 }
