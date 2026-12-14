@@ -25,7 +25,7 @@ class Service{
   + ArrayList<User> getUsers()
   - boolean isUsernameTaken(String username)
 
-  '+ Event createEvent(Information info, Organizer organizer)
+  '+ model.Event createEvent(model.Information info, Organizer organizer)
   + Event getEvent(int eventID)
   + ArrayList<Event> getEvents()
   + ArrayList<Event> searchEvents(String keyword)
@@ -40,16 +40,28 @@ class Service{
   + void exportEvents(String path)
 }
 
+class UserService{
+- HashMap<String, User> users
+- LoadManager loadManager;
+- SaveManager saveManager;
+
++ UserService()
++ boolean userLogin(String username, char[] password)
++ boolean userRegister(String name, String username, char[] password, String email, int birthYear)
+}
+
 class User{
  - int ID
+ - String name
  - String username
  - String password
  - String email
- - String birthYear
- - Profile profile
+ - int birthYear
+ - String bio
+ - String imagePath
  - ArrayList<Event> events
 
-  + User(int ID, String username, String password, String email, int birthYear)
+  + User(int id, String name, String username, String password, String email, int birthYear, String bio, String imagePath, ArrayList<Event> events)
   + boolean checkPassword(String password)
   + void joinEvent(Event e)
   + void leaveEvent(Event e)
@@ -58,20 +70,7 @@ class User{
   + int getID()
   + String getUsername()
   + String getEmail()
-  + Profile getProfile()
-  + void setProfile(Profile p)
   + ArrayList<Event> getEvents()
-}
-
-class Profile{
- - String displayName
- - String bio
- - String imagePath
-
-  + Profile(String displayName, String bio)
-  + String toString()
-  + String getDisplayName()
-  + void setDisplayName(String displayName)
   + String getBio()
   + void setBio(String bio)
   + String getImagePath()
@@ -81,18 +80,18 @@ class Profile{
 class Event{
  - int ID
  - Information information
- - ArrayList<Organizer> organizers
+ - String organizerName
  - ArrayList<User> participants
  - ArrayList<Comment> comments
 
-  + Event(int ID, Information information, Organizer organizer)
+  + Event(int ID, Information information, String organizerName)
   + boolean isFull()
   + void addComment(Comment c)
   + String toString()
   + int getID()
   + Information getInformation()
   + void setInformation(Information info)
-  + ArrayList<Organizer> getOrganizers()
+  '+ ArrayList<Organizer> getOrganizers()
   + ArrayList<User> getParticipants()
   + ArrayList<Comment> getComments()
 }
@@ -115,16 +114,6 @@ class Information{
   + LocalDateTime getStartTime()
   + LocalDateTime getEndTime()
   + int getMaxParticipants()
-}
-
-class Organizer{
- - int ID
- - String name
-
-  + Organizer(int ID, String name)
-  + String toString()
-  + int getID()
-  + String getName()
 }
 
 class Comment{
@@ -187,7 +176,6 @@ class DBManager{
  - String url
  - Connection connection
 
-  + DBManager(String url)
   + void connect()
   + void close()
   - void createTables()
@@ -206,7 +194,6 @@ class DBManager{
   'Deltagelse, arrangører og kommentarer
   + void saveParticipant(int userID, int eventID)
   + void deleteParticipant(int userID, int eventID)
-  + void saveOrganizer(Organizer o, int eventID)
   + void saveComment(Comment c, int eventID)
   + void deleteComment(int commentID)
 }
@@ -222,10 +209,9 @@ MainWindow *-- ProfileView
 Service *-- User: 0..*
 Service o-- DBManager : uses
 Service o-- FileIO: uses
-User *-- Profile: 1
 User "0..*" -- "0..*" Event : joins
 Event *-- Information: 1
-Event o-- Organizer: 1..*
+
 Event *-- Comment: 0..*
 User -- Comment
 

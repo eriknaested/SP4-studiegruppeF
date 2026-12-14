@@ -1,0 +1,44 @@
+package gui;
+
+import service.Service;
+import utility.ScreenManager;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class MainScreen extends GUI {
+
+    public MainScreen(ScreenManager screens, Service service) {
+        super(screens, service);
+    }
+
+    @Override
+    protected void buildContent() {
+        JPanel centerPanel = makePanel();
+        centerPanel.setLayout(new FlowLayout());
+
+        JButton viewEventsButton = makeButton("Events", this::onViewEventsClicked);
+        JButton viewProfileButton = makeButton("Profil", this::onViewProfileClicked);
+
+        viewEventsButton.setPreferredSize(bigButtonSize);
+        viewProfileButton.setPreferredSize(bigButtonSize);
+        viewEventsButton.setFont(Theme.BODY_LARGE);
+        viewProfileButton.setFont(Theme.BODY_LARGE);
+
+        centerPanel.add(viewEventsButton);
+        centerPanel.add(viewProfileButton);
+
+        root.add(centerPanel);
+        root.add(makeButton("Log ud", this::onLogOutClicked), BorderLayout.SOUTH);
+    }
+
+    public void onViewEventsClicked() {
+        screens.show("view events");
+    }
+
+    public void onViewProfileClicked() {
+
+        service.setViewedUser(service.getCurrentUser());
+        screens.show("view user");
+    }
+}
