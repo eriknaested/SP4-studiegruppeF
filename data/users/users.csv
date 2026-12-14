@@ -1,14 +1,13 @@
 id;name;username;password;email;birthYear;bio;imagePath;eventIds
 
-10;Erik;erik;1234;erik@ph.dk;1960;;;
-15;ererk;erik5;123456;3rera@dakd.dk;1961;;;
-17;baba ganoush;skibidi;bouster;sba@dasd.dk;1906;;;
-18;chris;chris_l8;123456;blfsdlfd@d.dk;1963;;;
-14;dingo;dango;bamse;erl@skak.dk;1961;;;
-21;Elise;elisebob;123456;elibob@bob.dk;1906;;;
-13;dsadasd;sddasdsas;adasdad;erijdsi@dasdas.dsada;1960;;;
-16;bobbi;brian;12345;edasd@dsadsd;1963;;;
-20;Jarl Nielsen;swing_king2;1234;erdasda@dsada.dk;1961;;;
-11;Brian;brian_nielsen13;kode;bri@an.dk;1943;;;
-19;Birger Larsen;swing_king;1234;erl@la.dk;1959;;;
-12;bing;Bongo;1234;eri@ph.dk;1966;;;
+1;Erik;erik;1234;erik@ph.dk;1960;;;
+2;Birthe;birthe;2;birthe@ph.dk;1952;;;
+3;Jørgen;joergen;3;joergen@ph.dk;1948;;;
+4;Inger;inger;4;inger@ph.dk;1955;;;
+5;Poul;poul;5;poul@ph.dk;1946;;;
+6;Kirsten;kirsten;6;kirsten@ph.dk;1958;;;
+7;Svend;svend;7;svend@ph.dk;1943;;;
+8;Grethe;grethe;8;grethe@ph.dk;1950;;;
+9;Bent;bent;9;bent@ph.dk;1953;;;
+10;Else;else;10;else@ph.dk;1947;;;
+11;Kaj;kaj;11;kaj@ph.dk;1957;;;
