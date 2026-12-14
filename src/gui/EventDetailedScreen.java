@@ -265,9 +265,11 @@ public class EventDetailedScreen extends GUI{
         var user = service.getCurrentUser();
 
         if (event.getParticipants().contains(user)){
-            event.getParticipants().remove(user);
+            service.leaveEvent(user, event);
+            //event.getParticipants().remove(user);
         } else {
-            event.getParticipants().add(service.getCurrentUser());
+            //event.getParticipants().add(service.getCurrentUser());
+            service.joinEvent(user, event);
         }
 
         updateJoinLeaveButton();

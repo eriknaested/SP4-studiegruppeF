@@ -51,3 +51,19 @@ WHERE title LIKE '%' || ?1 || '%'
    OR description LIKE '%' || ?1 || '%'
    OR location LIKE '%' || ?1 || '%'
 ORDER BY start_time;
+
+--Gem deltager til db
+INSERT INTO event_participants (user_id, event_id) VALUES (?, ?);
+
+--slet deltager fra DB
+DELETE FROM event_participants WHERE user_id = ? AND event_id = ?;
+
+--Gem kommentar
+INSERT INTO comments (event_id, user_id, text, created_at) VALUES (?, ?, ?, ?);
+
+--Slet kommentar
+DELETE FROM comments WHERE id = ?;
+
+--Sidste indsatte information til DB'en
+SELECT last_insert_rowid();
+
