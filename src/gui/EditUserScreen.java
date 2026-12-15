@@ -17,7 +17,7 @@ public class EditUserScreen extends GUI {
 
     private JPanel centerPanel;
     private JPanel infoPanel;
-    private JPanel editableInfoTextPanel;
+//    private JPanel editableInfoTextPanel;
     private JPanel infoTextPanel;
     private JPanel eventsPanel;
     private JScrollPane eventsScrollPane;
@@ -55,14 +55,31 @@ public class EditUserScreen extends GUI {
         infoPanel = makePanel();
         infoPanel.setLayout(new BorderLayout(10, 0));
 
+        ImageIcon icon = new ImageIcon(viewedUser.getImagePath());
+        Image scaled = icon.getImage().getScaledInstance(250, 250, Image.SCALE_SMOOTH);
+        JLabel picture = new JLabel(new ImageIcon(scaled));
+        picture.setVerticalAlignment(SwingConstants.TOP);
+
+        JPanel topRow = makePanel();
+        topRow.setLayout(new BorderLayout(15, 0));
+        topRow.add(createInfoTextPanel(), BorderLayout.CENTER);
+        topRow.add(picture, BorderLayout.EAST);
+        topRow.setAlignmentX(Component.LEFT_ALIGNMENT);
+        topRow.setPreferredSize(new Dimension(Integer.MAX_VALUE, 250));
+
+//        JPanel editable = createEditableInfoTextPanel();
+//        editable.setAlignmentX(Component.LEFT_ALIGNMENT);
+
         JPanel container = makePanel();
         container.setLayout(new BoxLayout(container, BoxLayout.PAGE_AXIS));
-        container.add(createInfoTextPanel(), Component.LEFT_ALIGNMENT);
-        container.add(createEditableInfoTextPanel(), Component.LEFT_ALIGNMENT);
+        container.add(topRow);
+        container.add(createBioPanel());
+        container.add(Box.createRigidArea(new Dimension(10, 15)));
+//        container.add(editable);
         container.setPreferredSize(new Dimension(700, 500));
 
-        infoPanel.add(createEventsPanel(), BorderLayout.EAST);
         infoPanel.add(container, BorderLayout.CENTER);
+        infoPanel.add(createEventsPanel(), BorderLayout.EAST);
         return infoPanel;
     }
 
@@ -74,48 +91,79 @@ public class EditUserScreen extends GUI {
 
         JLabel idLabel = makeLabel("ID: " + viewedUser.getId());
         JLabel nameLabel = makeLabel("Name: " + viewedUser.getName());
+        JLabel usernameLabel = makeLabel("Brugernavn: " + viewedUser.getUsername());
+        JLabel emailLabel = makeLabel("E-mail: " + viewedUser.getEmail());
+        JLabel birthYearLabel = makeLabel("Fødselsår: " + viewedUser.getBirthYear() + " (" + viewedUser.getAge() + ")");
 
         infoTextPanel.add(idLabel);
         infoTextPanel.add(Box.createRigidArea(space));
         infoTextPanel.add(nameLabel);
+        infoTextPanel.add(usernameLabel);
+        infoTextPanel.add(Box.createRigidArea(space));
+        infoTextPanel.add(emailLabel);
+        infoTextPanel.add(Box.createRigidArea(space));
+        infoTextPanel.add(birthYearLabel);
+        infoTextPanel.add(Box.createRigidArea(new Dimension(10, 20)));
+
 
         return infoTextPanel;
     }
 
-    private JPanel createEditableInfoTextPanel() {
-        editableInfoTextPanel = makePanel();
-        editableInfoTextPanel.setLayout(new BoxLayout(editableInfoTextPanel, BoxLayout.PAGE_AXIS));
+    private JPanel createBioPanel() {
+        JPanel panel = makePanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.PAGE_AXIS));
 
-        Dimension space = new Dimension(10, 5);
-
-        JLabel usernameLabel = makeLabel("Brugernavn: " + viewedUser.getUsername());
-        JLabel emailLabel = makeLabel("E-mail: " + viewedUser.getEmail());
-        JLabel birthYearLabel = makeLabel("Fødselsår: " + viewedUser.getBirthYear() + " (" + viewedUser.getAge() + ")");
         JLabel bioLabel = makeLabel("Bio: ");
-
         JTextArea bioTextArea = new JTextArea(viewedUser.getBio());
         bioTextArea.setLineWrap(true);
         bioTextArea.setWrapStyleWord(true);
         bioTextArea.setEditable(false);
         bioTextArea.setOpaque(true);
         bioTextArea.setBackground(Theme.BACKGROUND_TINT);
-        bioTextArea.setMaximumSize(new Dimension(Integer.MAX_VALUE, 200));
         bioTextArea.setBorder(new EmptyBorder(5, 0, 5, 0));
         bioTextArea.setFont(new Font("Arial", Font.PLAIN, 18));
         bioTextArea.setForeground(Theme.FONT_COLOR);
         bioTextArea.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        editableInfoTextPanel.add(usernameLabel);
-        editableInfoTextPanel.add(Box.createRigidArea(space));
-        editableInfoTextPanel.add(emailLabel);
-        editableInfoTextPanel.add(Box.createRigidArea(space));
-        editableInfoTextPanel.add(birthYearLabel);
-        editableInfoTextPanel.add(Box.createRigidArea(new Dimension(10, 20)));
-        editableInfoTextPanel.add(bioLabel);
-        editableInfoTextPanel.add(bioTextArea);
-
-        return editableInfoTextPanel;
+        panel.add(bioLabel);
+        panel.add(bioTextArea);
+        return panel;
     }
+
+//    private JPanel createEditableInfoTextPanel() {
+//        editableInfoTextPanel = makePanel();
+//        editableInfoTextPanel.setLayout(new BoxLayout(editableInfoTextPanel, BoxLayout.PAGE_AXIS));
+//
+//        Dimension space = new Dimension(10, 5);
+//
+//        JLabel usernameLabel = makeLabel("Brugernavn: " + viewedUser.getUsername());
+//        JLabel emailLabel = makeLabel("E-mail: " + viewedUser.getEmail());
+//        JLabel birthYearLabel = makeLabel("Fødselsår: " + viewedUser.getBirthYear() + " (" + viewedUser.getAge() + ")");
+//        JLabel bioLabel = makeLabel("Bio: ");
+//
+//        JTextArea bioTextArea = new JTextArea(viewedUser.getBio());
+//        bioTextArea.setLineWrap(true);
+//        bioTextArea.setWrapStyleWord(true);
+//        bioTextArea.setEditable(false);
+//        bioTextArea.setOpaque(true);
+//        bioTextArea.setBackground(Theme.BACKGROUND_TINT);
+//        bioTextArea.setMaximumSize(new Dimension(Integer.MAX_VALUE, 200));
+//        bioTextArea.setBorder(new EmptyBorder(5, 0, 5, 0));
+//        bioTextArea.setFont(new Font("Arial", Font.PLAIN, 18));
+//        bioTextArea.setForeground(Theme.FONT_COLOR);
+//        bioTextArea.setAlignmentX(Component.LEFT_ALIGNMENT);
+//
+//        editableInfoTextPanel.add(usernameLabel);
+//        editableInfoTextPanel.add(Box.createRigidArea(space));
+//        editableInfoTextPanel.add(emailLabel);
+//        editableInfoTextPanel.add(Box.createRigidArea(space));
+//        editableInfoTextPanel.add(birthYearLabel);
+//        editableInfoTextPanel.add(Box.createRigidArea(new Dimension(10, 20)));
+//        editableInfoTextPanel.add(bioLabel);
+//        editableInfoTextPanel.add(bioTextArea);
+//
+//        return editableInfoTextPanel;
+//    }
 
     private JPanel createEventsPanel() {
 
@@ -148,8 +196,8 @@ public class EditUserScreen extends GUI {
     private void createEditButtons() {
         JButton editButton = makeButton("Rediger profil", this::onEditClicked);
         editButton.setAlignmentX(Component.LEFT_ALIGNMENT);
-        editableInfoTextPanel.add(Box.createRigidArea(new Dimension(10, 20)));
-        editableInfoTextPanel.add(editButton);
+        infoTextPanel.add(Box.createRigidArea(new Dimension(10, 20)));
+        infoTextPanel.add(editButton);
     }
 
     private void updateEvents() {

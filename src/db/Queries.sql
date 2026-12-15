@@ -67,3 +67,14 @@ DELETE FROM comments WHERE id = ?;
 --Sidste indsatte information til DB'en
 SELECT last_insert_rowid();
 
+INSERT INTO comments (event_id, user_id, text, created_at) VALUES
+                                                               (12, 1, 'Hvor lang tid har vi hver til at fremlægge?', '2026-12-10T09:15:00'),
+                                                               (12, 3, 'Jeg tror, det er ca. 10 minutter plus spørgsmål.', '2026-12-10T10:40:00'),
+                                                               (12, 2, 'Skal vi have en live demo med, eller er slides nok?', '2026-12-11T13:05:00'),
+                                                               (12, 4, 'Live demo kommer til at imponere mere, men husk en backup.', '2026-12-11T14:20:00'),
+                                                               (12, 5, 'Er der nogen, der har tjekket, om projektoren i FIR.302 virker med HDMI?', '2026-12-12T08:50:00'),
+                                                               (12, 1, 'Jeg tager en adapter med, så vi er sikre.', '2026-12-12T09:30:00'),
+                                                               (12, 3, 'Skal vi øve det hele igennem i morgen eftermiddag?', '2026-12-13T11:10:00'),
+                                                               (12, 2, 'Ja, jeg er klar efter kl. 13.', '2026-12-13T12:00:00'),
+                                                               (12, 4, 'Er vi cooked? Jeg er stadig ved at færdiggøre databasen 😅', '2026-12-14T16:45:00'),
+                                                               (12, 5, 'Rolig, vi nåede det. Vi ses kl. 08:45 ved lokalet.', '2026-12-15T20:15:00');

@@ -76,6 +76,7 @@ public class User {
         this.birthYear = birthYear;
     }
 
+
     public int getAge() {
         return LocalDate.now().getYear() - birthYear;
     }
@@ -109,13 +110,13 @@ public class User {
         this.bio = bio;
     }
 
-//    public String getImagePath() {
-//        return imagePath;
-//    }
-//
-//    public void setImagePath(String imagePath) {
-//        this.imagePath = imagePath;
-//    }
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
 
     public void setUsername(String username) {
         this.username = username;

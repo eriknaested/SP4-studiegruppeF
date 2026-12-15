@@ -239,7 +239,7 @@ public class EventDetailedScreen extends GUI{
 
     private void updateAvailableSpots() {
         int available = event.getInformation().getMaxParticipants() - event.getParticipants().size();
-        availableSpotsLabel.setText("Ledige pladser:" + available);
+        availableSpotsLabel.setText("Ledige pladser: " + available);
     }
 
     private void scrollToBottom() {
