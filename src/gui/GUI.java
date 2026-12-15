@@ -99,8 +99,8 @@ public abstract class GUI{
     }
 
     protected void onLogOutClicked() {
-        service.setCurrentUser(null);
         screens.show("start");
+        service.endSession();
     }
 
     protected void setSmallFont(Container container) {

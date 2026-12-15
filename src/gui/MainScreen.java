@@ -33,12 +33,18 @@ public class MainScreen extends GUI {
     }
 
     private void onViewEventsClicked() {
+        screens.setLastScreen(this);
         screens.show("view events");
     }
 
     private void onViewProfileClicked() {
-
+        screens.setLastScreen(this);
         service.setViewedUser(service.getCurrentUser());
         screens.show("view user");
+    }
+
+    @Override
+    public String toString() {
+        return "main";
     }
 }

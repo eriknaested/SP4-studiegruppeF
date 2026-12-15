@@ -10,6 +10,7 @@ import utility.ScreenManager;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.awt.event.MouseEvent;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
@@ -68,6 +69,8 @@ public class EventDetailedScreen extends GUI{
 
         JPanel buttonPanel = makePanel();
         buttonPanel.add(joinLeaveToggleButton);
+
+
         buttonPanel.add(makeButton("Gå tilbage", this::onBackClicked));
         root.add(buttonPanel, BorderLayout.SOUTH);
 
@@ -140,10 +143,12 @@ public class EventDetailedScreen extends GUI{
 
     private JPanel createParticipantsPanel() {
         participantsPanel = makePanel();
-        participantsPanel.setLayout(
-                new BoxLayout(participantsPanel, BoxLayout.PAGE_AXIS)
-        );
+        participantsPanel.setLayout(new BoxLayout(participantsPanel, BoxLayout.PAGE_AXIS));
         participantsPanel.setBackground(Theme.BACKGROUND_TINT);
+
+        JPanel titlePanel = makePanel();
+        titlePanel.add(makeLabel("Deltagere"), BorderLayout.CENTER);
+        setSmallFont(titlePanel);
 
         participantsScrollPane = new JScrollPane(participantsPanel);
         participantsScrollPane.setPreferredSize(new Dimension(200, 250));
@@ -153,6 +158,7 @@ public class EventDetailedScreen extends GUI{
 
         JPanel container = makePanel();
         container.setLayout(new BorderLayout());
+        container.add(titlePanel, BorderLayout.NORTH);
         container.add(participantsScrollPane, BorderLayout.CENTER);
 
         refreshParticipants();
@@ -170,6 +176,14 @@ public class EventDetailedScreen extends GUI{
             for (User user : participants) {
                 JLabel label = makeLabel(user.getUsername());
                 label.setAlignmentX(Component.LEFT_ALIGNMENT);
+                label.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+                label.setToolTipText("Se profil");
+                label.addMouseListener(new java.awt.event.MouseAdapter() {
+                    @Override
+                    public void mouseClicked(MouseEvent e) {
+                        onParticipantClicked(user);
+                    }
+                });
                 participantsPanel.add(label);
             }
         }
@@ -260,11 +274,6 @@ public class EventDetailedScreen extends GUI{
         return card;
     }
 
-    private void onBackClicked() {
-        service.setSelectedEvent(null);
-        screens.show("view events");
-    }
-
     private void onJoinLeaveClicked() {
         var user = service.getCurrentUser();
 
@@ -328,5 +337,25 @@ public class EventDetailedScreen extends GUI{
         joinLeaveToggleButton.setText(joined ? "Afmeld" : "Deltag");
         updateAvailableSpots();
         refreshParticipants();
+    }
+
+    private void onParticipantClicked(User user) {
+        screens.setLastScreen(this);
+
+        service.setViewedUser(user);
+        screens.show("view user");
+    }
+
+    private void onBackClicked() {
+        if (screens.getLastScreenName().equals("view user")) {
+            screens.show(screens.getLastScreenName());
+        } else {
+            screens.show("view events");
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "event details";
     }
 }

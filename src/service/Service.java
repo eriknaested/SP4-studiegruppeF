@@ -10,7 +10,6 @@ import utility.SaveManager;
 
 import java.time.LocalDateTime;
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class Service {
 
@@ -45,7 +44,9 @@ public class Service {
 
     // Ends the application session
     public void endSession() {
-        dbManager.close();
+        setCurrentUser(null);
+        loadData(); //loads data again
+        //dbManager.close();
     }
 
     // Loads data from database
@@ -64,9 +65,11 @@ public class Service {
     }
 
     // Updates a user's profile
-    public void updateUser(String username, String bio) {
+    public void updateUser(String username, String email, int birthYear, String bio) {
 
         currentUser.setUsername(username);
+        currentUser.setEmail(email);
+        currentUser.setBirthYear(birthYear);
         currentUser.setBio(bio);
 
         saveManager.saveUsers(users);
