@@ -1,4 +1,3 @@
-import db.DBManager;
 import gui.*;
 import service.Service;
 import utility.ScreenManager;
@@ -9,7 +8,13 @@ public class Main {
 
     public static void main(String[] args) {
 
-        JFrame frame = new JFrame("Pensionist");
+        try {
+            UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        JFrame frame = new JFrame();
         ImageIcon icon = new ImageIcon("UI-images/logo.png");
         frame.setIconImage(icon.getImage());
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -23,8 +28,5 @@ public class Main {
 
         screens.show("start");
         frame.setVisible(true);
-
-
-
     }
 }

@@ -12,6 +12,8 @@ SELECT * FROM events
 WHERE start_time >= strftime('%Y-%m-%dT%H:%M:%S', 'now')
 ORDER BY start_time;
 
+SELECT * FROM events
+
 --Viser et bestemt event, ? her betyder at man selv skal indtaste ID. EventDetailView
 SELECT * FROM events WHERE id = ?;
 
