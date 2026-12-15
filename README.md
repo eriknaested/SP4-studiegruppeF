@@ -1,16 +1,55 @@
-# SP4-studiegruppeF
+# PensionistHub – Funktionelle krav
 
-Hvad skal applikationen kunne?
+## Formål
 
-Det skal være en portal tiltænkt ældre, hvor de kan finde sociale arrangementer for jævnaldrende, finde frivillig/betalt hjælp fra lokalsamfundet, samt finde ligesindede venner eller en romantisk partner.\
-Vi vil skabe en applikation, som kan hjælpe ensomme ældre med at møde nogle flere, nye mennesker og udnytte deres fritid mest muligt. Det skal være en let tilgængelig portal, som er skræddersyet til folk med begrænset teknisk forståelse og giver dem en chance for at få nogle flere oplevelser uden at planlægning eller teknologi skal stå i vejen for det.\
-Det skal være muligt at logge ind med et brugernavn og et password. Et login skal gemmes (fil / database?), så man senere kan logge ind med brugernavn og password. Ved oprettelse skal man verificere sin konto. Dette tænker vi at prøve at simulere, scope skal besluttes. 
+PensionistHub skal gøre det nemt for pensionister at finde arrangementer, tilmelde sig dem og komme i kontakt med andre deltagere. Målet er at styrke fællesskabet og gøre det lettere at deltage i sociale aktiviteter.
 
-I selve applikationen skal brugeren kunne vælge fra en hovedmenu, hvad de vil foretage sig. Her kan de vælge mellem de forskellige valg, som appen giver brugeren: 
- - vise kommende events, hvor man kan melde sig på og evt. skrive kommentarer til eventet, som andre brugere kan læse.
- - “find en ven/partner”, hvor man kan se andres profiler med lignende interesser og “matche” med dem. 
- - oprette og se annoncer om hjælp. Det kunne fx være hjælp til hundeluftning, luge ud i havebedet eller indkøb. 
- - kundeservice, som er tilgængelig for hjælp med det tekniske, der kan evt. være en FAQ liggende samt et telefonnummer og mailadresse.
+## Domænet
 
-Det skal være et MEGET brugervenligt UI, da det er tiltænkt en generation, hvor teknologien ikke altid har været der. Vi skal sørge for, at enhver beslutning, brugeren kan tage, er så klar som mulig.\
-Vi vil gerne bruge en/flere API’er til at hente noget information fra internettet. Det kunne fx være Google Maps API til at hente info om afstand til et event.\ Vi har først tænkt os at simulere nogle brugere. Det kan vi eventuelt gemme i en database. Det samme kan gøres med events.
+Systemet samler arrangementer for pensionister på et enkelt sted. En arrangør opretter et event med oplysninger om, hvad der skal ske, hvor og hvornår, og hvor mange der kan deltage. Brugerne kan se de planlagte events, finde dem der passer til deres interesser og melde sig til, så længe der er ledige pladser. På eventerne kan de se, hvem der ellers deltager, og bruge kommentarerne til at stille spørgsmål eller aftale praktiske ting, fx samkørsel.
+
+## Entiteter
+
+- **Bruger:** En person på mindst 60 år med navn, brugernavn, adgangskode, e-mail, fødselsår og eventuelt en beskrivelse af sig selv (bio).
+- **Event:** Et arrangement med titel, beskrivelse, sted, start- og sluttidspunkt og et maksimalt antal deltagere.
+- **Kategori:** En type aktivitet, som bruges til at gruppere events.
+- **Tilmelding:** Angiver, at en bruger deltager i et bestemt event.
+- **Kommentar:** En tekst, som en bruger skriver til et event, med tidspunkt for oprettelsen.
+
+## Funktionelle krav
+
+### Brugere og profiler
+
+1. En person skal kunne oprette sig som bruger.
+2. En bruger skal kunne logge ind og ud.
+3. En bruger skal kunne se og redigere sin egen profil.
+4. En bruger skal kunne se, hvilke events vedkommende er tilmeldt.
+
+### Events
+
+5. En bruger skal kunne se en oversigt over events.
+6. En bruger skal kunne se detaljer om et event, herunder deltagere og antal ledige pladser.
+7. En bruger skal kunne tilmelde og afmelde sig et event.
+
+### Kommentarer
+
+8. En bruger skal kunne læse og skrive kommentarer til et event.
+9. Man kan se tidspunkt for kommentarer.
+
+## Regler
+
+- Man skal være mindst 60 år for at oprette sig.
+- Et brugernavn må kun bruges af én bruger.
+- Man skal være logget ind for at bruge systemets funktioner.
+- En bruger må kun redigere sin egen profil.
+- En bruger kan kun være tilmeldt det samme event én gang.
+- Et event kan ikke have flere deltagere end det maksimale antal.
+- Man kan ikke tilmelde sig et event, der er afsluttet.
+- Et events sluttidspunkt skal ligge efter starttidspunktet.
+
+## Relationer
+
+- En bruger kan være tilmeldt mange events, og et event kan have mange deltagere.
+- Et event kan have flere kategorier, og en kategori kan omfatte mange events.
+- Et event kan have mange kommentarer.
+- Hver kommentar er skrevet af én bruger og hører til ét event.
