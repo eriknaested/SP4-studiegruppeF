@@ -6,9 +6,9 @@ import service.Service;
 import utility.ScreenManager;
 
 import javax.swing.*;
-import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.awt.event.MouseEvent;
 import java.time.Year;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -42,7 +42,13 @@ public class EditUserScreen extends GUI {
         centerPanel.add(createInfoPanel());
 
         root.add(centerPanel);
-        root.add(makeButton("Gå tilbage", () -> screens.show("main")), BorderLayout.SOUTH);
+
+        if (isCurrentUser) {
+            createEditButtons();
+        } else {
+        }
+        JButton button = makeButton("Gå tilbage", this::onBackClicked);
+        root.add(button, BorderLayout.SOUTH);
     }
 
     private JPanel createInfoPanel() {
@@ -54,10 +60,6 @@ public class EditUserScreen extends GUI {
         container.add(createInfoTextPanel(), Component.LEFT_ALIGNMENT);
         container.add(createEditableInfoTextPanel(), Component.LEFT_ALIGNMENT);
         container.setPreferredSize(new Dimension(700, 500));
-
-        if (isCurrentUser) {
-            createEditButtons();
-        }
 
         infoPanel.add(createEventsPanel(), BorderLayout.EAST);
         infoPanel.add(container, BorderLayout.CENTER);
@@ -123,6 +125,10 @@ public class EditUserScreen extends GUI {
         );
         eventsPanel.setBackground(Theme.BACKGROUND_TINT);
 
+        JPanel titlePanel = makePanel();
+        titlePanel.add(makeLabel("Tilmeldte events"), BorderLayout.CENTER);
+        setSmallFont(titlePanel);
+
         eventsScrollPane = new JScrollPane(eventsPanel);
         eventsScrollPane.setPreferredSize(new Dimension(350, 250));
         eventsScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
@@ -131,6 +137,7 @@ public class EditUserScreen extends GUI {
 
         JPanel container = makePanel();
         container.setLayout(new BorderLayout());
+        container.add(titlePanel, BorderLayout.NORTH);
         container.add(eventsScrollPane, BorderLayout.CENTER);
 
         updateEvents();
@@ -158,6 +165,14 @@ public class EditUserScreen extends GUI {
                 String title = event.getInformation().getTitle();
                 JLabel label = makeLabel(title + ", " + startTime);
                 label.setAlignmentX(Component.LEFT_ALIGNMENT);
+                label.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+                label.setToolTipText("Se event");
+                label.addMouseListener(new java.awt.event.MouseAdapter() {
+                    @Override
+                    public void mouseClicked(MouseEvent e) {
+                        onEventClicked(event);
+                    }
+                });
                 eventsPanel.add(label);
             }
         }
@@ -194,16 +209,34 @@ public class EditUserScreen extends GUI {
             return;
         }
 
-        viewedUser.setUsername(usernameField.getText().trim());
-        viewedUser.setEmail(emailField.getText().trim());
-        viewedUser.setBirthYear((Integer) birthYearBox.getSelectedItem());
-        viewedUser.setBio(bioField.getText().trim());
+        String newUsername = usernameField.getText().trim();
+        String newEmail = emailField.getText().trim();
+        int newBirthYear = (Integer) birthYearBox.getSelectedItem();
+        String newBio = bioField.getText().trim();
+
+        service.updateUser(newUsername, newEmail, newBirthYear, newBio);
 
         screens.show("view user");
     }
 
+    private void onBackClicked() {
+        service.setViewedUser(null);
+        if (screens.getLastScreenName().equals("event details")) {
+            screens.show(screens.getLastScreenName());
+        } else {
+            screens.show("main");
+        }
+    }
+
+    private void onEventClicked(Event event) {
+        screens.setLastScreen(this);
+
+        service.setSelectedEvent(event);
+        screens.show("event details");
+    }
+
     @Override
-    public void onShow() {
-        super.onShow();
+    public String toString() {
+        return "view user";
     }
 }

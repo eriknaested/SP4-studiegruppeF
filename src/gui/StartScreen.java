@@ -18,8 +18,8 @@ public class StartScreen extends GUI {
         JPanel center = makePanel();
         center.setLayout(new FlowLayout());
 
-        JButton buttonLogIn = makeButton("Log ind", () -> screens.show("log in"));
-        JButton buttonRegisterUser = makeButton("Opret ny bruger", () -> screens.show("register"));
+        JButton buttonLogIn = makeButton("Log ind", this::onLoginClicked);
+        JButton buttonRegisterUser = makeButton("Opret ny bruger", this::onRegisterClicked);
 
         buttonLogIn.setPreferredSize(bigButtonSize);
         buttonRegisterUser.setPreferredSize(bigButtonSize);
@@ -30,5 +30,13 @@ public class StartScreen extends GUI {
         center.add(buttonRegisterUser);
 
         root.add(center, BorderLayout.CENTER);
+    }
+
+    private void onLoginClicked() {
+        screens.show("log in");
+    }
+
+    private void onRegisterClicked() {
+        screens.show("register");
     }
 }

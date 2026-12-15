@@ -44,6 +44,7 @@ package gui {
     # void buildContent()
     - onViewEventsClicked()
     - onViewProfileClicked()
+    + String toString()
     }
     class RegisterUserScreen {
     - JTextField nameField
@@ -63,6 +64,8 @@ package gui {
     class StartScreen {
     + StartScreen(ScreenManager, Service)
     # void buildContent()
+    - void onLoginClicked()
+    - void onRegisterClicked()
     }
     class EventScreen {
     - DefaultListModel<Event> model
@@ -70,6 +73,7 @@ package gui {
     + EventScreen(ScreenManager, Service)
     # void buildContent()
     - onEventSelected
+    + String toString()
     }
     class EditUserScreen {
     - JPanel centerPanel
@@ -91,7 +95,8 @@ package gui {
     - void createEditButtons()
     - void updateEvents()
     - void onEditClicked()
-    + void onShow()
+    - void onBackClicked()
+    + String toString()
 
     }
     class EventDetailsScreen {
@@ -131,6 +136,8 @@ package gui {
     - String timeSinceComment()
     + void onShow()
     - void updateJoinLeaveButton()
+    - void onParticipantsClicked(User)
+    + String toString()
 
     }
     class Theme {
@@ -291,10 +298,13 @@ package utility{
     class ScreenManager {
     - JFrame frame
     - Map<String, GUI> screens
+    - GUI lastScreen
     + ScreenManager(JFrame frame)
     + void register(String name, GUI screen)
     + void show(String name)
     + void registerScreens(Service service)
+    + void setLastScreen(GUI lastScreen)
+    + String getLastScreenName()
     }
 }
 

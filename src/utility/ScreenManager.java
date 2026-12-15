@@ -1,7 +1,6 @@
 package utility;
 
 import gui.*;
-import model.Event;
 import service.Service;
 
 import javax.swing.*;
@@ -12,9 +11,18 @@ public class ScreenManager {
 
     private final JFrame frame;
     private final Map<String, GUI> screens = new HashMap<>();
+    private GUI lastScreen;
 
     public ScreenManager(JFrame frame) {
         this.frame = frame;
+    }
+
+    public void setLastScreen(GUI lastScreen) {
+        this.lastScreen = lastScreen;
+    }
+
+    public String getLastScreenName() {
+        return lastScreen.toString();
     }
 
     public void register(String name, GUI screen) {

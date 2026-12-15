@@ -106,10 +106,7 @@ public class RegisterUserScreen extends GUI {
             JOptionPane.showMessageDialog(root, "Registrering lykkedes!");
             screens.show("start");
         } else {
-            JOptionPane.showMessageDialog(
-                    root,
-                    "Brugernavn eksisterer allerede"
-            );
+            JOptionPane.showMessageDialog(root, "Brugernavn eksisterer allerede");
         }
     }
 

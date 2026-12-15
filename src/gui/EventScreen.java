@@ -66,8 +66,14 @@ public class EventScreen extends GUI {
     }
 
     private void onEventSelected(Event event) {
+        screens.setLastScreen(this);
         service.setSelectedEvent(event);
         list.clearSelection();
         screens.show("event details");
+    }
+
+    @Override
+    public String toString() {
+        return "view events";
     }
 }
