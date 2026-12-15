@@ -5,8 +5,12 @@ import utility.ScreenManager;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.InputEvent;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
-public class MainScreen extends GUI {
+public class MainScreen extends GUI implements KeyListener {
 
     public MainScreen(ScreenManager screens, Service service) {
         super(screens, service);
@@ -30,6 +34,17 @@ public class MainScreen extends GUI {
 
         root.add(centerPanel);
         root.add(makeButton("Log ud", this::onLogOutClicked), BorderLayout.SOUTH);
+
+        root.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
+                .put(KeyStroke.getKeyStroke(KeyEvent.VK_P, InputEvent.SHIFT_DOWN_MASK), "shiftP");
+        root.getActionMap().put("shiftP", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                onShiftP();
+            }
+        });
+
+
     }
 
     private void onViewEventsClicked() {
@@ -46,5 +61,25 @@ public class MainScreen extends GUI {
     @Override
     public String toString() {
         return "main";
+    }
+
+    private void onShiftP() {
+        Theme.switchTheme();
+        screens.show("main");
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+
     }
 }
