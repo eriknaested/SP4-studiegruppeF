@@ -72,7 +72,6 @@ public class DBManager {
             }
             rs.close();
 
-            // Når listen af events er hentet, fyldes resten ud
             for (Event e : data) {
                 loadCategories(e);
                 loadParticipants(e, users);
@@ -84,7 +83,9 @@ public class DBManager {
         return data;
     }
 
+
     // Returnerer null, hvis eventet ikke findes
+    /*
     public Event loadEvent(int eventID, ArrayList<User> users) {
         for (Event e : loadEvents(users)) {
             if (e.getID() == eventID) {
@@ -94,7 +95,10 @@ public class DBManager {
         return null;
     }
 
+     */
+
     // "Mine events": de events brugeren er tilmeldt
+    /*
     public ArrayList<Event> loadEventsForUser(int userID, ArrayList<User> users) {
         ArrayList<Event> data = new ArrayList<>();
 
@@ -108,7 +112,10 @@ public class DBManager {
         return data;
     }
 
+     */
+
     // Alle kategorier, fx til et filter i GUI'en
+    /*
     public ArrayList<String> loadCategoryNames() {
         ArrayList<String> data = new ArrayList<>();
         String sql = "SELECT name FROM categories ORDER BY name";
@@ -124,6 +131,8 @@ public class DBManager {
         }
         return data;
     }
+
+     */
 
     private void loadCategories(Event e) throws SQLException {
         String sql = "SELECT c.name FROM categories c "
@@ -183,6 +192,7 @@ public class DBManager {
 
 
     // Gemmer et nyt event og returnerer det id, det fik i databasen (-1 hvis det gik galt)
+    /*
     public int saveEvent(Information info) {
         String sql = "INSERT INTO events (title, description, location, start_time, end_time, max_participants) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
@@ -205,6 +215,9 @@ public class DBManager {
         }
     }
 
+     */
+
+    /*
     public void updateEvent(Event e) {
         Information info = e.getInformation();
         String sql = "UPDATE events SET title = ?, description = ?, location = ?, "
@@ -231,6 +244,9 @@ public class DBManager {
         }
     }
 
+     */
+
+    /*
     // Tilmeldinger, kommentarer og kategorikoblinger slettes automatisk med CASCADE
     public void deleteEvent(int eventID) {
         String sql = "DELETE FROM events WHERE id = ?";
@@ -243,7 +259,10 @@ public class DBManager {
         }
     }
 
-    // Kobler eventet til kategorier, der allerede findes i categories-tabellen de kommer fra seed.sql
+     */
+
+    /*
+    // Kobler eventet til kategorier, der allerede findes i categories-tabellen de kommer fra
     private void saveCategories(int eventID, ArrayList<String> categories) throws SQLException {
         String sql = "INSERT INTO event_categories (event_id, category_id) "
                 + "SELECT ?, id FROM categories WHERE name = ?";
@@ -254,6 +273,8 @@ public class DBManager {
             ps.executeUpdate();
         }
     }
+
+     */
 
     // Det id, databasen lige har givet den sidst indsatte række
     private int lastInsertedID() throws SQLException {
@@ -288,7 +309,7 @@ public class DBManager {
             System.out.println("Could not remove user from event: " + e.getMessage());
         }
     }
-
+    /*
     public int countParticipants(int eventID) {
         String sql = "SELECT COUNT(*) FROM event_participants WHERE event_id = ?";
         try {
@@ -303,6 +324,8 @@ public class DBManager {
             return 0;
         }
     }
+
+     */
 
 
     // Gemmer en kommentar og returnerer det id, den fik i databasen
@@ -322,7 +345,7 @@ public class DBManager {
             return -1;
         }
     }
-
+    /*
     public void deleteComment(int commentID) {
         String sql = "DELETE FROM comments WHERE id = ?";
         try {
@@ -333,4 +356,6 @@ public class DBManager {
             System.out.println("Could not delete comment: " + e.getMessage());
         }
     }
+
+     */
 }

@@ -61,19 +61,6 @@ public class Event {
     }
 
 
-    //remove og add participants (stod ikke i diagrammet)
-    public boolean removeParticipant(model.User u) {
-        return participants.remove(u);
-    }
-
-    public boolean addParticipant(model.User u) {
-        if (isFull()) {
-            return false;
-        }
-        participants.add(u);
-        return true;
-    }
-
     @Override
     public String toString() {
         return information.toString();

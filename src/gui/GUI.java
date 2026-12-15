@@ -18,7 +18,7 @@ public abstract class GUI{
     protected Dimension smallButtonSize = new Dimension();
 
     protected Service service;
-    ArrayList<Event> allEvents;
+    protected ArrayList<Event> allEvents;
 
     protected GUI(ScreenManager screens, Service service) {
         this.service = service;

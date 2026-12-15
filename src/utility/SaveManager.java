@@ -7,7 +7,7 @@ import java.util.HashMap;
 
 public class SaveManager {
 
-    FileIO io = new FileIO();
+    private FileIO io = new FileIO();
 
     public void saveUsers(HashMap<String, User> users) {
         ArrayList<String> usersData = new ArrayList<>();

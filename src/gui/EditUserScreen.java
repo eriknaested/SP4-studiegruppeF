@@ -15,16 +15,16 @@ import java.util.ArrayList;
 
 public class EditUserScreen extends GUI {
 
-    JPanel centerPanel;
-    JPanel infoPanel;
-    JPanel editableInfoTextPanel;
-    JPanel infoTextPanel;
-    JPanel eventsPanel;
-    JScrollPane eventsScrollPane;
+    private JPanel centerPanel;
+    private JPanel infoPanel;
+    private JPanel editableInfoTextPanel;
+    private JPanel infoTextPanel;
+    private JPanel eventsPanel;
+    private JScrollPane eventsScrollPane;
 
-    boolean isCurrentUser;
-    User viewedUser;
-    ArrayList<Event> viewedUserEvents;
+    private boolean isCurrentUser;
+    private User viewedUser;
+    private ArrayList<Event> viewedUserEvents;
     private static final DateTimeFormatter LIST_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy 'kl.' HH:mm");
 
 

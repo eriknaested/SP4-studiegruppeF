@@ -32,11 +32,11 @@ public class MainScreen extends GUI {
         root.add(makeButton("Log ud", this::onLogOutClicked), BorderLayout.SOUTH);
     }
 
-    public void onViewEventsClicked() {
+    private void onViewEventsClicked() {
         screens.show("view events");
     }
 
-    public void onViewProfileClicked() {
+    private void onViewProfileClicked() {
 
         service.setViewedUser(service.getCurrentUser());
         screens.show("view user");

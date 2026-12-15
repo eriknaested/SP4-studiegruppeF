@@ -9,25 +9,6 @@ import java.util.Scanner;
 
 public class FileIO {
 
-    public String[] readData(String path, int length) { //Metode til String[]
-        File file = new File(path);
-        String [] data = new String[length];
-        try{
-            Scanner scan = new Scanner(file);
-            scan.nextLine();//skip header
-
-            int counter = 0;
-            while(scan.hasNextLine()){
-                String s = scan.nextLine();
-                data[counter] = s;
-                counter++;
-            }
-        }catch (FileNotFoundException e){
-
-        }
-        return data;
-    }
-
     public ArrayList<String> readData(String path, boolean skipHeader){ //Metode til ArrayList<String>
         File file = new File(path);
         ArrayList<String> data = new ArrayList<>();

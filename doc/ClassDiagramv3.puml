@@ -1,57 +1,345 @@
 @startuml
-!pragma layout smetana
+skinparam linetype ortho
+
 
 class Main{
 + static void main()
+
 }
 
 package gui {
 
-    abstract class GUI
-    class LogInScreen
-    class MainScreen
-    class RegisterUserScreen
-    class StartScreen
-    class ViewEventsScreen
-    class ViewUserScreen
-    class EventDetailsScreen
-    class Theme
+    abstract class GUI {
+    - String title
+    # ScreenManager screens
+    # JPanel root
+    # Dimension bigButtonSize
+    # Service service
+    # ArrayList<Event> allEvents
+    # GUI(ScreenManager, Service)
+    + JPanel build()
+    # {abstract} void buildContent()
+    + void onShow
+    # JButton makeButton()
+    # JLabel makeLabel()
+    # JPanel makePanel()
+    # JTextField makeTextField
+    # JPasswordField makePasswordField
+    # void makeHeader
+    # makeComboBox
+    # void onLogoutClicked()
+    # void setSmallFont(Container)
+    }
+    class LogInScreen {
+    - JTextField usernameField
+    - JPasswordField passwordField
+    + LogInScreen(ScreenManager, Service)
+    # void buildContent()
+    - void onLoginClicked()
+    + void onShow
+
+    }
+    class MainScreen {
+    + MainScreen(ScreenManager, Service)
+    # void buildContent()
+    - onViewEventsClicked()
+    - onViewProfileClicked()
+    }
+    class RegisterUserScreen {
+    - JTextField nameField
+    - JTextField usernameField
+    - JPasswordField passwordField
+    - JTextField emailField
+    - JComboBox<Integer> birthYearBox
+    + RegiserUserScreen(ScreenManager, Service)
+    # void buildContent
+    - void addField(JPanel)
+    - JTextField addTextField(JPanel, String)
+    - void addField(JPanel, String, JComponent)
+    - addBirthYearField(JPanel)
+    - void onRegisterClicked
+    + onShow()
+    }
+    class StartScreen {
+    + StartScreen(ScreenManager, Service)
+    # void buildContent()
+    }
+    class EventScreen {
+    - DefaultListModel<Event> model
+    - JList<Event> list
+    + EventScreen(ScreenManager, Service)
+    # void buildContent()
+    - onEventSelected
+    }
+    class EditUserScreen {
+    - JPanel centerPanel
+    - JPanel infoPanel
+    - JPanel editableInfoTextPanel
+    - JPanel infoTextPanel
+    - JPanel eventsPanel
+    - JScrollPane eventsScrollPane
+    - boolean isCurrentUser
+    - User viewedUser
+    - ArrayList<Event> viewUserEvents
+    - {static} DateTimeFormatter LIST_FORMAT
+    + EditUserScreen(ScreenManager, Service)
+    # void buildContent()
+    - JPanel createInfoPanel()
+    - JPanel createInfoTextPanel()
+    - JPanel createEditableInfoTextPanel()
+    - JPanel createEventsPanel()
+    - void createEditButtons()
+    - void updateEvents()
+    - void onEditClicked()
+    + void onShow()
+
+    }
+    class EventDetailsScreen {
+    - JLabel titleLabel
+    - JPanel titlePanel
+    - JPanel commentPanel
+    - JLabel commentLabel
+    - JPanel informationPanel
+    - JLabel availableSpotsLabel
+    - JPanel infoTextPanel
+    - JPanel participantsPanel
+    - JScrollPane participantsScrollPane
+    - JButton joinLeaveToggleButton
+    - JScrollPane commentScrollPane
+    - JTextArea descriptionTextArea
+    - Event event
+    - ArrayList<Comment> comments
+    - JPanel commentListPanel
+    - JTextArea commentInput
+    - {static} DateTimeFormatter LIST_FORMAT
+    - {static} DateTimeFormatter LIST_FORMAT_END_TIME
+    - String sinceComment
+    + EventDetailedScreen(ScreenManager, Service)
+    # buildContent()
+    - void createCommentSection(JPanel)
+    - void refreshComments()
+    - JPanel createInfoPanel()
+    - JPanel createParticipantsPanel()
+    - void refreshParticipants()
+    - JPanel createInfoTextPanel
+    - void updateAvailableSpots()
+    - void scrollToBottom()
+    - JComponent createCommentCard()
+    - void onBackClicked()
+    - void onJoinLeaveClicked()
+    - void onPostComment()
+    - String timeSinceComment()
+    + void onShow()
+    - void updateJoinLeaveButton()
+
+    }
+    class Theme {
+    + {static} Color MAIN_THEME
+    + {static} Color BACKGROUND
+    + {static} Color BACKGROUND_TINT
+    + {static} Color FONT_COLOR
+    + {static} Font BODY
+    + {static} Font TITLE
+    + {static} Font BODY_LARGE
+
+    }
 
 }
 
 package model{
-    class Event
-    class Information
-    class User
+    class Event {
+    - int ID
+    - Information information
+    - ArrayList<User> participants
+    - ArrayList<Comment> comments
+    - {static} DateTimeFormatter LIST_FORMAT
+
+    + Event(int ID, Information information)
+
+    + boolean isFull()
+    + void addComment(Comment c)
+    + ArrayList<User> getParticipants()
+    + ArrayList<Comment> getComments()
+    + int getID()
+    + Information getInformation()
+    + void setInformation(Information info)
+    + String toString()
+    - String fit(String s, int width)
+    + String toListString()
+
+    }
+    class Information {
+        - String title
+        - String description
+        - String location
+        - LocalDateTime startTime
+        - LocalDateTime endTime
+        - int maxParticipants
+        - ArrayList<String> categories
+
+        + Information(String title, String description, String location, LocalDateTime startTime, LocalDateTime endTime, int maxParticipants, ArrayList<String> categories)
+
+        + boolean hasEnded()
+        + String toString()
+        + String getTitle()
+        + String getDescription()
+        + String getLocation()
+        + LocalDateTime getStartTime()
+        + LocalDateTime getEndTime()
+        + int getMaxParticipants()
+        + ArrayList<String> getCategories()
+        + void addCategory(String name)
+
+    }
+    class User {
+        - int id
+        - String name
+        - String username
+        - char[] password
+        - String email
+        - int birthYear
+        - String bio
+        - String imagePath
+        - int[] eventIds
+        - {static} int idCounter
+
+        + User(String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, imt[] eventID)
+        + User(int id, String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, int[] eventID)
+
+        + boolean checkPassword(char[] password)
+        + int[] getEventIds()
+        + char[] getPassword()
+        + int getBirthYear()
+        + void setBirthYear(int birthYear)
+        + int getAge()
+        + String toString()
+        + int getId()
+        + String getUsername()
+        + String getEmail()
+        + String getBio()
+        + String getName()
+        + void setBio(String bio)
+        + void setUsername(String username)
+        + String toCSV()
+        + void joinEvent(Event event)
+        + void leaveEvent(Event event)
+        + void setEmail(String email)
+}
+    class Comment {
+        - int ID
+        - String text
+        - LocalDateTime createdAt
+        - User author
+        + Comment(int ID, String text, User author, LocalDateTime createdAt)
+        + int getID()
+        + String getText()
+        + User getAuthor()
+        + LocalDateTime getCreatedAt()
+        + String toString()
+    }
 }
 
 package service{
-    class Service
-    class UserService
+    class Service{
+       -  HashMap<String, User> users
+       - User currentUser
+       - User viewedUser
+       - ArrayList<Event> events
+       - DBManager dbManager
+       - LoadManager loadManager
+       - SaveManager saveManager
+       - Event selectedEvent
+
+       + Service()
+       + void startSession()
+       + void endSession()
+       - void loadData()
+       + User getCurrentUser()
+       + void setCurrentUser(User currentUser)
+       + void updateUser(String username, String bio)
+       + HashMap<String, User> getUsers()
+       + Event getEvent(int eventID)
+       + ArrayList<Event> getEvents()
+       + ArrayList<Event> searchEvents(String keyword)
+       + boolean joinEvent(User user, Event event)
+       + void leaveEvent(User user, Event event)
+       + ArrayList<Event> getEventsForUser(User user)
+       + Comment addComment(User user, Event event, String text)
+       + void exportEvents(String path)
+       + boolean userLogin(String username, char[] password)
+       + boolean userRegister(String name, String username, char[] password, String email, int birthYear)
+       + void setSelectedEvent(Event selectedEvent)
+       + Event getSelectedEvent()
+       + User getViewedUser()
+       + void setViewedUser(User viewedUser)
+
+
+
+
+    }
+
 }
 
 package utility{
-    class FileIO
-    class LoadManager
-    class SaveManager
-    class ScreenManager
+    class FileIO {
+    + ArrayList<String> readData(String path, boolean skipHeader)
+    + void saveData(ArrayList<String> loadData, String path, String header)
+    }
+    class LoadManager {
+    - FileIO io
+    + HashMap<String, User> loadUsers()
+    }
+    class SaveManager {
+    - FileIO io
+    + void saveUsers(HashMap<String, User> users)
+    }
+    class ScreenManager {
+    - JFrame frame
+    - Map<String, GUI> screens
+    + ScreenManager(JFrame frame)
+    + void register(String name, GUI screen)
+    + void show(String name)
+    + void registerScreens(Service service)
+    }
 }
 
 
 package db {
-    class DBManager
+
+    class DBManager {
+
+    - Connection conn
+    + void connect(String url)
+    + void close()
+
+    + ArrayList<Event> loadEvents(Collection<User> users)
+    - void loadCategories(Event e)
+    - void loadParticipants(Event e, Collection<User> users)
+    - void loadComments(Event e, Collection<User> users)
+    - User findUser(Collection<User> users, int id)
+    - int lastInsertedID()
+    + void saveParticipant(int userID, int eventID)
+    + void deleteParticipant(int userID, int eventID)
+    + int saveComment(Comment c, int eventID)
+
+
+    }
+
+
+
 }
 
 GUI <|-- StartScreen
 GUI <|-- LogInScreen
 GUI <|-- MainScreen
 GUI <|-- RegisterUserScreen
-GUI <|-- ViewEventsScreen
-GUI <|-- ViewUserScreen
+GUI <|-- EventScreen
+GUI <|-- EditUserScreen
 GUI <|-- EventDetailsScreen
 GUI -> Theme
 
 Main --> ScreenManager
+Main --> Service
 ScreenManager --> GUI
 
 LoadManager -> FileIO
@@ -61,10 +349,11 @@ LoadManager -> User
 
 Event *-- Information
 User -> Event
+Event -> Comment
+User -> Comment
 
-UserService --> LoadManager
-UserService --> SaveManager
-
+Service --> LoadManager
+Service --> SaveManager
 Service --> User
 Service --> Event
 Service --> DBManager

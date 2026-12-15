@@ -80,10 +80,6 @@ public class User {
         return LocalDate.now().getYear() - birthYear;
     }
 
-    public void setAge(int age) {
-        birthYear = LocalDate.now().getYear() - birthYear;
-    }
-
     @Override
     public String toString() {
         return username + " (" + getAge() + ")";
@@ -113,13 +109,13 @@ public class User {
         this.bio = bio;
     }
 
-    public String getImagePath() {
-        return imagePath;
-    }
-
-    public void setImagePath(String imagePath) {
-        this.imagePath = imagePath;
-    }
+//    public String getImagePath() {
+//        return imagePath;
+//    }
+//
+//    public void setImagePath(String imagePath) {
+//        this.imagePath = imagePath;
+//    }
 
     public void setUsername(String username) {
         this.username = username;

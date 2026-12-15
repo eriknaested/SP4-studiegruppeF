@@ -89,6 +89,8 @@ public class Service {
         return null;
     }
 
+
+
     // Returns all events
     public ArrayList<Event> getEvents() {
         return events;
@@ -110,6 +112,10 @@ public class Service {
 
         return results;
     }
+
+
+
+
 
     // Joins an event
     public boolean joinEvent(User user, Event event) {

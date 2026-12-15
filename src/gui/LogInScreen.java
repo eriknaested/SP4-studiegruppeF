@@ -9,8 +9,8 @@ import java.util.Arrays;
 
 public class LogInScreen extends GUI{
 
-    JTextField usernameField;
-    JPasswordField passwordField;
+    private JTextField usernameField;
+    private JPasswordField passwordField;
 
     public LogInScreen(ScreenManager screens, Service service) {
         super(screens, service);
@@ -60,7 +60,7 @@ public class LogInScreen extends GUI{
         root.add(centerPanel, BorderLayout.CENTER);
     }
 
-    public void onLoginClicked() {
+    private void onLoginClicked() {
         String username = usernameField.getText().trim();
         char[] password = passwordField.getPassword();
 

@@ -23,7 +23,6 @@ public class Information {
     }
 
     public boolean hasEnded() {
-        //claude line 25
         return LocalDateTime.now().isAfter(endTime);
     }
 

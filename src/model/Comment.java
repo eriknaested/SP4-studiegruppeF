@@ -11,14 +11,6 @@ public class Comment {
     private LocalDateTime createdAt;
     private User author;
 
-    // Bruges, når brugeren skriver en ny kommentar (tidspunktet er nu)
-    public Comment(int ID, String text, User author) {
-        this.ID = ID;
-        this.text = text;
-        this.author = author;
-        this.createdAt = LocalDateTime.now();
-    }
-
     // Bruges, når en kommentar hentes fra databasen (tidspunktet er gemt i forvejen)
     public Comment(int ID, String text, User author, LocalDateTime createdAt) {
         this.ID = ID;

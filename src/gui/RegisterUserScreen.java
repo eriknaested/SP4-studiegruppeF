@@ -89,7 +89,7 @@ public class RegisterUserScreen extends GUI {
         addField(panel, "Fødselsår", birthYearBox);
     }
 
-    public void onRegisterClicked() {
+    private void onRegisterClicked() {
         String name = nameField.getText();
         String username = usernameField.getText().trim();
         char[] password = passwordField.getPassword();

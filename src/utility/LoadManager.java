@@ -7,7 +7,7 @@ import java.util.HashMap;
 
 public class LoadManager {
 
-    FileIO io = new FileIO();
+    private FileIO io = new FileIO();
 
     public HashMap<String, User> loadUsers() {
         ArrayList<String> userData = io.readData("data/users/users.csv", true);
@@ -49,10 +49,4 @@ public class LoadManager {
         }
         return users;
     }
-
-//    public model.Event convertStringToEvent(String s) {
-//        String event = s;
-//
-//        return event;
-//    }
 }
