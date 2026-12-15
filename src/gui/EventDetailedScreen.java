@@ -185,11 +185,15 @@ public class EventDetailedScreen extends GUI{
         Information eventInfo = event.getInformation();
         infoTextPanel = makePanel();
         infoTextPanel.setLayout(new BoxLayout(infoTextPanel, BoxLayout.PAGE_AXIS));
+        String categories = String.join(", ", event.getInformation().getCategories());
+
 
         infoTextPanel.add(makeLabel("Tidspunkt: " + eventInfo.getStartTime().format(LIST_FORMAT)
                 + " - " + eventInfo.getEndTime().format(LIST_FORMAT_END_TIME)));
         infoTextPanel.add(Box.createRigidArea(space));
         infoTextPanel.add(makeLabel("Lokation: " + eventInfo.getLocation()));
+        infoTextPanel.add(Box.createRigidArea(space));
+        infoTextPanel.add(makeLabel(categories));
         infoTextPanel.add(Box.createRigidArea(space));
 
         descriptionTextArea = new JTextArea(eventInfo.getDescription());

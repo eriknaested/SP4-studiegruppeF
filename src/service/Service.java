@@ -39,7 +39,7 @@ public class Service {
 
     // Starts the application session
     public void startSession() {
-        dbManager.connect("jdbc:sqlite:/Users/eriknaested/Downloads/events (1).db");
+        dbManager.connect("jdbc:sqlite:C:\\Users\\erikn\\Downloads\\events (1).db");
         loadData();
     }
 
