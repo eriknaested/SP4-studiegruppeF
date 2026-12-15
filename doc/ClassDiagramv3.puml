@@ -169,115 +169,110 @@ package model{
 
     }
     class Information {
-        - String title
-        - String description
-        - String location
-        - LocalDateTime startTime
-        - LocalDateTime endTime
-        - int maxParticipants
-        - ArrayList<String> categories
+    - String title
+    - String description
+    - String location
+    - LocalDateTime startTime
+    - LocalDateTime endTime
+    - int maxParticipants
+    - ArrayList<String> categories
 
-        + Information(String title, String description, String location, LocalDateTime startTime, LocalDateTime endTime, int maxParticipants, ArrayList<String> categories)
+    + Information(String title, String description, String location, LocalDateTime startTime, LocalDateTime endTime, int maxParticipants, ArrayList<String> categories)
 
-        + boolean hasEnded()
-        + String toString()
-        + String getTitle()
-        + String getDescription()
-        + String getLocation()
-        + LocalDateTime getStartTime()
-        + LocalDateTime getEndTime()
-        + int getMaxParticipants()
-        + ArrayList<String> getCategories()
-        + void addCategory(String name)
+    + boolean hasEnded()
+    + String toString()
+    + String getTitle()
+    + String getDescription()
+    + String getLocation()
+    + LocalDateTime getStartTime()
+    + LocalDateTime getEndTime()
+    + int getMaxParticipants()
+    + ArrayList<String> getCategories()
+    + void addCategory(String name)
 
     }
     class User {
-        - int id
-        - String name
-        - String username
-        - char[] password
-        - String email
-        - int birthYear
-        - String bio
-        - String imagePath
-        - int[] eventIds
-        - {static} int idCounter
+    - int id
+    - String name
+    - String username
+    - char[] password
+    - String email
+    - int birthYear
+    - String bio
+    - String imagePath
+    - int[] eventIds
+    - {static} int idCounter
 
-        + User(String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, imt[] eventID)
-        + User(int id, String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, int[] eventID)
+    + User(String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, imt[] eventID)
+    + User(int id, String name, String username, char[] password, String email, int birthYear, String bio, String imagePath, int[] eventID)
 
-        + boolean checkPassword(char[] password)
-        + int[] getEventIds()
-        + char[] getPassword()
-        + int getBirthYear()
-        + void setBirthYear(int birthYear)
-        + int getAge()
-        + String toString()
-        + int getId()
-        + String getUsername()
-        + String getEmail()
-        + String getBio()
-        + String getName()
-        + void setBio(String bio)
-        + void setUsername(String username)
-        + String toCSV()
-        + void joinEvent(Event event)
-        + void leaveEvent(Event event)
-        + void setEmail(String email)
+    + boolean checkPassword(char[] password)
+    + int[] getEventIds()
+    + char[] getPassword()
+    + int getBirthYear()
+    + void setBirthYear(int birthYear)
+    + int getAge()
+    + String toString()
+    + int getId()
+    + String getUsername()
+    + String getEmail()
+    + String getBio()
+    + String getName()
+    + void setBio(String bio)
+    + void setUsername(String username)
+    + String toCSV()
+    + void joinEvent(Event event)
+    + void leaveEvent(Event event)
+    + void setEmail(String email)
 }
     class Comment {
-        - int ID
-        - String text
-        - LocalDateTime createdAt
-        - User author
-        + Comment(int ID, String text, User author, LocalDateTime createdAt)
-        + int getID()
-        + String getText()
-        + User getAuthor()
-        + LocalDateTime getCreatedAt()
-        + String toString()
+    - int ID
+    - String text
+    - LocalDateTime createdAt
+    - User author
+    + Comment(int ID, String text, User author, LocalDateTime createdAt)
+    + int getID()
+    + String getText()
+    + User getAuthor()
+    + LocalDateTime getCreatedAt()
+    + String toString()
     }
 }
 
 package service{
     class Service{
-       -  HashMap<String, User> users
-       - User currentUser
-       - User viewedUser
-       - ArrayList<Event> events
-       - DBManager dbManager
-       - LoadManager loadManager
-       - SaveManager saveManager
-       - Event selectedEvent
+   -  HashMap<String, User> users
+   - User currentUser
+   - User viewedUser
+   - ArrayList<Event> events
+   - DBManager dbManager
+   - LoadManager loadManager
+   - SaveManager saveManager
+   - Event selectedEvent
 
-       + Service()
-       + void startSession()
-       + void endSession()
-       - void loadData()
-       + User getCurrentUser()
-       + void setCurrentUser(User currentUser)
-       + void updateUser(String username, String bio)
-       + HashMap<String, User> getUsers()
-       + Event getEvent(int eventID)
-       + ArrayList<Event> getEvents()
-       + ArrayList<Event> searchEvents(String keyword)
-       + boolean joinEvent(User user, Event event)
-       + void leaveEvent(User user, Event event)
-       + ArrayList<Event> getEventsForUser(User user)
-       + Comment addComment(User user, Event event, String text)
-       + void exportEvents(String path)
-       + boolean userLogin(String username, char[] password)
-       + boolean userRegister(String name, String username, char[] password, String email, int birthYear)
-       + void setSelectedEvent(Event selectedEvent)
-       + Event getSelectedEvent()
-       + User getViewedUser()
-       + void setViewedUser(User viewedUser)
-
-
-
-
+   + Service()
+   + void startSession()
+   + void endSession()
+   - void loadData()
+   + User getCurrentUser()
+   + void setCurrentUser(User currentUser)
+   + void updateUser(String username, String bio)
+   + HashMap<String, User> getUsers()
+   + Event getEvent(int eventID)
+   + ArrayList<Event> getEvents()
+   + ArrayList<Event> searchEvents(String keyword)
+   + boolean joinEvent(User user, Event event)
+   + void leaveEvent(User user, Event event)
+   + ArrayList<Event> getEventsForUser(User user)
+   + Comment addComment(User user, Event event, String text)
+   + void exportEvents(String path)
+   + boolean userLogin(String username, char[] password)
+   + boolean userRegister(String name, String username, char[] password, String email, int birthYear)
+   + void setSelectedEvent(Event selectedEvent)
+   + Event getSelectedEvent()
+   + User getViewedUser()
+   + void setViewedUser(User viewedUser)
     }
-
 }
 
 package utility{
@@ -309,6 +304,8 @@ package db {
     class DBManager {
 
     - Connection conn
+    - {static} DateTimeFormatter FORMAT
+
     + void connect(String url)
     + void close()
 
