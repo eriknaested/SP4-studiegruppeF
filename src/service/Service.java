@@ -220,7 +220,7 @@ public class Service {
         if (users.containsKey(username)) {
             return false; //Returnerer false, hvis username eksisterer
         } else {
-            User user = new User(name, username, password, email, birthYear, null, null, null);
+            User user = new User(name, username, password, email, birthYear, null, "UI-images/default.jpg", null);
             users.put(username, user);
             saveManager.saveUsers(users);
             return true;

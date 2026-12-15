@@ -1,13 +1,14 @@
 id;name;username;password;email;birthYear;bio;imagePath;eventIds
 
-5;Poul;poul;5;poul@ph.dk;1946;;;
-7;Svend;svend;7;svend@ph.dk;1943;;;
-4;Inger;inger;4;inger@ph.dk;1955;;;
-11;Kaj;kaj;11;kaj@ph.dk;1957;;;
-10;Else;else;10;else@ph.dk;1947;;;
-9;Bent;bent;9;bent@ph.dk;1953;;;
-6;Kirsten;kirsten;6;kirsten@ph.dk;1958;;;
-3;Jørgen;joergen;3;joergen@ph.dk;1948;;;
-1;Erik;erik;1234;erik@ph.dk;1966;Jeg er faktisk 59 år gammel!;;
-2;Birthe;birthe;2;birthe@ph.dk;1952;;;
-8;Grethe;grethe;8;grethe@ph.dk;1950;;;
+1;Erik;erik;1234;erik@ph.dk;1966;Jeg er faktisk 59 år gammel! Pensioneret skolelærer med fire børnebørn og en evigt voksende garnkurv. Strikker gerne sammen med andre, så længe der er kaffe og kage.;UI-images/erik.jpg;
+2;Benjamin;benjamin;1234;benjamin@ph.dk;1952;Tidligere tømrer, nu fuldtidsfarfar. Elsker en god runde bridge og en gåtur ved søen, men har aldrig lært at bruge en smartphone ordentligt.;UI-images/benjamin.jpg;
+7;Svend;svend;7;svend@ph.dk;1943;;UI-images/default.jpg;
+11;Kaj;kaj;11;kaj@ph.dk;1957;;UI-images/default.jpg;
+10;Else;else;10;else@ph.dk;1947;;UI-images/default.jpg;
+3;Christian;christian;1234;christian@ph.dk;1948;Enkemand, bogorm og stolt medlem af bogklubben i 22 år. Læser helst krimier og kommer aldrig uden en termokande og hjemmebagte kager.;UI-images/christian.jpg;
+9;Bent;bent;9;bent@ph.dk;1953;;UI-images/default.jpg;
+12;Elise;elisebob;wouldntyouliketoknowweatherboy;elisebob@yahoo.tv;1906;Danmark er best!!! Norge suger balle. men den som suger mest balle er Erik Næsted;UI-images/default.jpg;
+4;Jayden;jayden;1234;jayden@ph.dk;1955;Tidligere postbud med benene i behold og humøret i top. Elsker at tage billeder af børnebørnene og vil gerne lære at sende dem på mobilen.;UI-images/jayden.jpg;
+6;Kirsten;kirsten;6;kirsten@ph.dk;1958;;UI-images/default.jpg;
+5;Filip;filip;1234;filip@ph.dk;1946;Pensioneret sygeplejerske, der stadig tager sig af alle. Går tur hver morgen kl. 7 og husker altid at spørge, om der er vegetarmad.;UI-images/filip.jpg;
+8;Grethe;grethe;8;grethe@ph.dk;1950;;UI-images/default.jpg;

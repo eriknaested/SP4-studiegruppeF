@@ -94,13 +94,9 @@ public class RegisterUserScreen extends GUI {
         String username = usernameField.getText().trim();
         char[] password = passwordField.getPassword();
         String email = emailField.getText().trim();
-        int birthYear = birthYearBox.getItemAt(
-                birthYearBox.getSelectedIndex()
-        );
+        int birthYear = birthYearBox.getItemAt(birthYearBox.getSelectedIndex());
 
-        boolean registerSuccess = service.userRegister(
-                name, username, password, email, birthYear
-        );
+        boolean registerSuccess = service.userRegister(name, username, password, email, birthYear);
 
         if (registerSuccess) {
             JOptionPane.showMessageDialog(root, "Registrering lykkedes!");
