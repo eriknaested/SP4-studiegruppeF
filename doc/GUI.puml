@@ -1,0 +1,101 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class Main {
+    + {static} void main
+
+}
+
+class Service {
++ logik
+}
+
+package utility {
+    class ScreenManager {
+        - JFrame frame
+        - Map<String, GUI> screens
+        - GUI lastScreen
+        + ScreenManager(JFrame frame)
+        + void register(String name, GUI screen)
+        + void show(String name)
+        + void registerScreens(Service service)
+        + void setLastScreen(GUI lastScreen)
+        + String getLastScreenName()
+    }
+}
+
+package gui {
+
+    abstract class GUI {
+        - String title
+        # ScreenManager screens
+        # JPanel root
+        # Service service
+        # GUI(ScreenManager, Service)
+        + JPanel build()
+        # {abstract} void buildContent()
+        + void onShow()
+        # JButton makeButton()
+        # JLabel makeLabel()
+        # JPanel makePanel()
+        # JTextField makeTextField()
+        # JPasswordField makePasswordField()
+        # void makeHeader
+        # makeComboBox
+        # void onLogoutClicked()
+        # void setSmallFont(Container)
+    }
+    class LogInScreen {
+    - void onLoginClicked()
+
+    }
+    class MainScreen {
+    - onViewEventsClicked()
+    - onViewProfileClicked()
+    }
+    class RegisterUserScreen{
+    - void onRegisterClicked
+    }
+
+    class StartScreen {
+    - void onLoginClicked()
+    - void onRegisterClicked()
+    }
+
+    class EventScreen {
+    - onEventSelected
+    }
+    class EditUserScreen {
+    - void onEditClicked()
+    - void onBackClicked()
+    }
+    class EventDetailsScreen {
+    - void onParticipantsClicked(User)
+    }
+    class Theme {
+    + {static} Color MAIN_THEME
+        + {static} Color BACKGROUND
+        + {static} Color BACKGROUND_TINT
+        + {static} Color FONT_COLOR
+        + {static} Font BODY
+        + {static} Font TITLE
+        + {static} Font BODY_LARGE
+    }
+
+}
+
+GUI <|-- StartScreen
+GUI <|-- LogInScreen
+GUI <|-- MainScreen
+GUI <|-- RegisterUserScreen
+GUI <|-- EventScreen
+GUI <|-- EditUserScreen
+GUI <|-- EventDetailsScreen
+GUI -> Theme
+
+ScreenManager --> GUI
+
+Main --> ScreenManager
+Main -> Service
+
+@enduml

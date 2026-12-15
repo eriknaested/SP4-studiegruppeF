@@ -19,14 +19,14 @@ package gui {
     # GUI(ScreenManager, Service)
     + JPanel build()
     # {abstract} void buildContent()
-    + void onShow
+    + void onShow()
     # JButton makeButton()
     # JLabel makeLabel()
     # JPanel makePanel()
-    # JTextField makeTextField
-    # JPasswordField makePasswordField
-    # void makeHeader
-    # makeComboBox
+    # JTextField makeTextField()
+    # JPasswordField makePasswordField()
+    # void makeHeader()
+    # makeComboBox()
     # void onLogoutClicked()
     # void setSmallFont(Container)
     }
@@ -36,7 +36,7 @@ package gui {
     + LogInScreen(ScreenManager, Service)
     # void buildContent()
     - void onLoginClicked()
-    + void onShow
+    + void onShow()
 
     }
     class MainScreen {
